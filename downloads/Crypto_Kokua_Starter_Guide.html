@@ -99,7 +99,7 @@
 <span class="chip">Kraken</span><span class="chip">Coinbase</span><span class="chip">Uphold</span><span class="chip">Crypto.com</span><span class="chip">Gemini</span><span class="chip">Binance.US</span><span class="chip">Robinhood</span>
 <span class="chip">Exodus</span><span class="chip">Ledger</span><span class="chip">Trezor</span><span class="chip">Tangem</span><span class="chip">BitGo</span><span class="chip">Kalshi</span><span class="chip">Polymarket</span><span class="chip">iTrustCapital</span>
 </div>
-<p class="prepared">Prepared by David Cantrell  |  Version 10  |  Information current as of November 2026</p>
+<p class="prepared">Prepared by David Cantrell  |  Version 11  |  Information current as of November 2026</p>
 </header>
 <main>
 <div class="toc">
@@ -110,6 +110,7 @@
 <li><a href="#s3">Your Keys and Codes Explained</a></li>
 <li><a href="#s4">The Golden Safety Rules</a></li>
 <li><a href="#s4a">Research Before You Buy: CoinGecko, CoinMarketCap and DeFi Llama</a></li>
+<li><a href="#s4b">How Crypto Networks Work: Proof of Work and DAG Technology</a></li>
 <li><a href="#s5">Your Getting-Started Roadmap</a></li>
 <li><a href="#s6">The Exchanges (and a Personal Broker)</a></li>
 <li><a href="#s7">The Wallets: Exodus and Other U.S. Hot Wallets, Ledger, Trezor, Tangem, BitGo</a></li>
@@ -237,6 +238,74 @@
 <p>DeFi Llama also runs <strong>LlamaSwap</strong>, which checks several swap services at once to find the best price when trading coins from your own wallet, such as MetaMask or Phantom. It is an actual trading tool, not just information, so only use it once you're comfortable with self-custody wallets and network fees. Make sure you're on the real site.</p>
 <div class="box tip"><strong class="label">How it fits with other sites</strong>Use CoinGecko or CoinMarketCap to look up a coin's price and where it trades. Use DeFi Llama to look up an app or blockchain: how much money it holds, what it earns and whether it has been hacked. Together they give you the full picture.</div>
 <div class="box warn"><strong class="label">Information, not advice</strong>DeFi Llama shows data, not recommendations. A high yield or fast-growing TVL is not a reason to invest. Looking at DeFi Llama never requires connecting a wallet, so be suspicious of any copycat site or ad that asks you to connect or sign something to "see the data". Type defillama.com yourself.</div>
+<h2 id="s4b"><span class="num">4B</span>How Crypto Networks Work: Proof of Work and DAG Technology</h2>
+<p><a class="go" href="https://www.coingecko.com/en/categories/proof-of-work-pow">Proof-of-work coins on CoinGecko ↗</a> <a class="go" href="https://mempool.space">Watch Bitcoin blocks live ↗</a></p>
+
+<p>Every cryptocurrency has the same basic problem: thousands of computers around the world, with no boss in charge, have to agree on who owns what, and nobody can be allowed to spend the same coin twice. The set of rules a network uses to agree is called its <strong>consensus mechanism</strong>. <strong>Proof of work (PoW)</strong> was the first one. Bitcoin introduced it in 2009, and it still secures Bitcoin today.</p>
+<h4>How it works, step by step</h4>
+<ol><li><strong>Transactions wait in line.</strong> When you send Bitcoin, your transaction joins a waiting area with thousands of others.</li>
+<li><strong>Miners build a block.</strong> Computers called <strong>miners</strong> gather waiting transactions into a bundle called a <strong>block</strong>.</li>
+<li><strong>They race to solve a puzzle.</strong> To add the block, a miner must find a special number by guessing, trillions of times a second, until one guess produces a result (a <strong>hash</strong>) that meets the network's target. There is no shortcut; the only way to win is to make more guesses.</li>
+<li><strong>The winner gets paid.</strong> The first miner to find it adds the block and earns newly created coins plus the fees in that block.</li>
+<li><strong>Everyone checks instantly.</strong> Finding the answer is hard, but checking it takes a split second, so every other computer verifies the block and moves on to the next race.</li>
+<li><strong>The difficulty adjusts.</strong> If more miners join, the puzzle gets harder, so blocks keep coming at a steady pace: about every 10 minutes for Bitcoin.</li></ol>
+<h4>Why this keeps the network honest</h4>
+<p>Each block is linked to the one before it, so changing an old transaction would mean redoing the work for that block and every block after it, faster than the rest of the world combined. That is called a <strong>51% attack</strong>, and on a network as large as Bitcoin it would cost billions of dollars in machines and electricity. The "work" is what makes cheating too expensive to try.</p>
+<h4>Halvings</h4>
+<p>Bitcoin cuts the reward for each block in half about every four years, which slows how fast new coins are created. The most recent <strong>halving</strong>, in April 2024, dropped the reward from 6.25 to 3.125 BTC per block. Only 21 million Bitcoin will ever exist.</p>
+<h4>From home computers to warehouses</h4>
+<p>In 2009 anyone could mine Bitcoin on a regular computer. Then miners moved to graphics cards (GPUs), and now Bitcoin is mined almost entirely with <strong>ASICs</strong>: machines built to do nothing but mine, usually run in large warehouses where electricity is cheap. Some coins use different puzzles on purpose so regular computers or graphics cards can still compete.</p>
+<h4>Major proof-of-work coins</h4>
+<table><tr><th>Coin</th><th>Puzzle (algorithm)</th><th>New block about every</th><th>Worth knowing</th></tr>
+<tr><td>Bitcoin (BTC)</td><td>SHA-256</td><td>10 minutes</td><td>The original. Mined with ASICs.</td></tr>
+<tr><td>Litecoin (LTC)</td><td>Scrypt</td><td>2.5 minutes</td><td>One of the oldest coins, launched 2011.</td></tr>
+<tr><td>Dogecoin (DOGE)</td><td>Scrypt</td><td>1 minute</td><td>Shares the Scrypt puzzle with Litecoin, so miners can secure both at once.</td></tr>
+<tr><td>Bitcoin Cash (BCH)</td><td>SHA-256</td><td>10 minutes</td><td>A 2017 split from Bitcoin with bigger blocks.</td></tr>
+<tr><td>Monero (XMR)</td><td>RandomX</td><td>2 minutes</td><td>Privacy coin, designed for regular computer processors (CPUs).</td></tr>
+<tr><td>Ethereum Classic (ETC)</td><td>Etchash</td><td>About 13 seconds</td><td>The original Ethereum chain that kept mining.</td></tr>
+<tr><td>DigiByte (DGB)</td><td>Five: SHA-256, Scrypt, Skein, Qubit, Odocrypt</td><td>15 seconds</td><td>Each puzzle mines about 20% of blocks, so an attacker would need to control several kinds of mining at once.</td></tr>
+<tr><td>Kaspa (KAS)</td><td>kHeavyHash</td><td>10 blocks every second</td><td>Proof of work on a blockDAG. See the next part of this section.</td></tr></table>
+<h4>Proof of work vs. proof of stake</h4>
+<table><tr><th></th><th>Proof of work</th><th>Proof of stake</th></tr>
+<tr><td>Who adds blocks</td><td>Miners, by spending computing power</td><td>Validators, by locking up ("staking") coins they own</td></tr>
+<tr><td>What it costs to cheat</td><td>Machines and electricity</td><td>The staked coins, which can be taken away ("slashed")</td></tr>
+<tr><td>Energy use</td><td>High</td><td>Low</td></tr>
+<tr><td>Examples</td><td>Bitcoin, Litecoin, Dogecoin, Monero, DigiByte, Kaspa</td><td>Ethereum (since 2022), Solana, Cardano, Hedera</td></tr></table>
+<p>Supporters say proof of work's energy use is the price of the most battle-tested security in crypto, and that miners increasingly use spare or renewable power. Critics say proof of stake gets similar results with a tiny fraction of the electricity. Both views are common; it's worth reading each side.</p>
+<h4>Can I mine at home?</h4>
+<p>For Bitcoin, almost never profitably. Big operations pay a few cents per kilowatt-hour, and Hawaiʻi has some of the highest electricity rates in the country, so a home miner here would usually spend more on power than they earn. Some smaller coins can still be mined with graphics cards, but treat it as a hobby. Mined coins count as income at their value on the day you receive them.</p>
+<div class="box warn"><strong class="label">Watch out for cloud mining scams</strong>Websites and apps that promise daily returns if you "rent" mining power are one of the most common crypto scams. If it guarantees a profit, walk away.</div>
+<h3>DAG technology: crypto beyond the blockchain</h3>
+<p><a class="go" href="https://www.coingecko.com/en/categories/directed-acyclic-graph-dag">DAG coins on CoinGecko ↗</a> <a class="go" href="https://kaspa.org">Kaspa ↗</a> <a class="go" href="https://hedera.com">Hedera ↗</a> <a class="go" href="https://www.iota.org">IOTA ↗</a> <a class="go" href="https://nano.org">Nano ↗</a></p>
+
+<p><strong>DAG</strong> stands for <strong>directed acyclic graph</strong>. It sounds technical, but the idea is simple. A regular blockchain is a single-file line: one block at a time, each attached to the one before it. A DAG is more like a web. Many transactions or blocks can be added at the same time, each one pointing back to earlier ones. "Directed" means the arrows only point one way, from new to old. "Acyclic" means they never loop back on themselves, so history still has a clear order.</p>
+<h4>Why DAGs were invented</h4>
+<p>A single chain is a bottleneck. Only one block can be added at a time, so when the network is busy, transactions wait and fees go up. On proof-of-work chains, when two miners find a block at nearly the same moment, one block wins and the other is thrown away, wasting that work. DAG designs let the network handle many things in parallel, aiming for:</p>
+<ul><li><strong>Speed:</strong> confirmations in seconds or less.</li>
+<li><strong>Low or no fees:</strong> some DAG networks charge a fraction of a cent, and Nano charges nothing.</li>
+<li><strong>Room to grow:</strong> more activity doesn't automatically mean a longer line.</li></ul>
+<h4>The main kinds of DAG</h4>
+<ul><li><strong>BlockDAG (Kaspa):</strong> still uses proof-of-work mining like Bitcoin, but blocks made at the same time are all kept and put in order instead of thrown away. Its GHOSTDAG rules make this work. Kaspa launched in November 2021 with no pre-mined coins and runs at 10 blocks per second.</li>
+<li><strong>Hashgraph (Hedera):</strong> computers share everything they know with each other ("gossip about gossip") and calculate the order of transactions without sending votes back and forth ("virtual voting"). It's secured by proof of stake and reaches final, irreversible confirmation in seconds. The network is overseen by the Hedera Governing Council, a group of large companies such as Google, IBM and Boeing.</li>
+<li><strong>Block lattice (Nano):</strong> every account has its own little blockchain, so your sends don't wait behind anyone else's. Representatives chosen by holders vote to confirm transactions. No fees and no mining.</li>
+<li><strong>DAG-based consensus among validators (IOTA, Sui):</strong> IOTA started with its own DAG called the Tangle. In May 2025 it upgraded to "IOTA Rebased," which uses delegated proof of stake with a DAG-based consensus engine among validators. Sui, a large smart-contract network, uses a similar DAG-based engine called Mysticeti.</li>
+<li><strong>Hypergraph (Constellation):</strong> a feeless DAG network focused on moving and verifying data, with its own coin, also called DAG.</li></ul>
+<h4>Top DAG coins by market size</h4>
+<p>Ranks from CoinGecko's DAG category as of late November 2026. Ranks change every day.</p>
+<table><tr><th>Coin</th><th>Type of DAG</th><th>How it's secured</th><th>Overall rank</th></tr>
+<tr><td>Hedera (HBAR)</td><td>Hashgraph</td><td>Proof of stake, governed by a council of large companies</td><td>About #28</td></tr>
+<tr><td>Kaspa (KAS)</td><td>BlockDAG</td><td>Proof of work (mining)</td><td>About #74</td></tr>
+<tr><td>IOTA (IOTA)</td><td>DAG-based consensus</td><td>Delegated proof of stake (since May 2025)</td><td>About #168</td></tr>
+<tr><td>Nano (XNO)</td><td>Block lattice</td><td>Representative voting, no fees</td><td>About #434</td></tr>
+<tr><td>Constellation (DAG)</td><td>Hypergraph</td><td>Reputation-based validators</td><td>About #667</td></tr></table>
+<p>Only <strong>Hedera</strong> and <strong>Kaspa</strong> are in the top 100 on CoinGecko's DAG list. Sui is also a top network that runs a DAG under the hood, though CoinGecko files it under smart-contract platforms instead.</p>
+<h4>The trade-offs</h4>
+<ul><li><strong>Newer and less tested:</strong> Bitcoin's single chain has run since 2009. Most DAG networks are much younger.</li>
+<li><strong>Who's in control varies:</strong> some DAG networks rely on a set group of validators or a governing council, which is faster but less decentralized than open mining.</li>
+<li><strong>Smaller ecosystems:</strong> fewer apps, wallets and exchanges support some DAG coins, so check before you buy.</li>
+<li><strong>Fast doesn't mean valuable:</strong> speed is a feature, not a guarantee of price or long-term success.</li></ul>
+<div class="box tip"><strong class="label">Before you buy any DAG coin</strong>Look it up on CoinGecko or CoinMarketCap to see where it trades, check that your wallet supports it, and send a small test first. Some coins need their own wallet app or a specific network when you send them.</div>
+<div class="box warn"><strong class="label">"DAG" in a name isn't a seal of approval</strong>Be careful with brand-new presale tokens that put "DAG" in their name and advertise heavily with promises of huge returns. Stick to coins that already trade on major exchanges, and never buy because an ad or a stranger told you to.</div>
 <h2 id="s5"><span class="num">5</span>Your Getting-Started Roadmap</h2>
 <ol class="steps">
 <li><strong>Pick one main exchange.</strong> Kraken is a strong first choice: low fees on Kraken Pro, a long security record, and a good debit card. (See Section 6.)</li>
@@ -967,7 +1036,7 @@
 <strong>Important:</strong> This guide is for general education only and is not financial, investment, legal or tax advice. Crypto is volatile and you can lose some or all of your money. Product features, fees, rates, card rewards, state availability and tax figures change often; confirm current details directly with each company and with a qualified tax professional before acting. Tax figures reflect 2026 federal rules and simplified assumptions. Company names are used for identification only, and no company has endorsed or sponsored this guide.
 </div>
 </main>
-<footer>The Beginner's Guide to Crypto  |  Version 10  |  Prepared by David Cantrell  |  November 2026</footer>
+<footer>The Beginner's Guide to Crypto  |  Version 11  |  Prepared by David Cantrell  |  November 2026</footer>
 </div>
 </body>
 </html>
