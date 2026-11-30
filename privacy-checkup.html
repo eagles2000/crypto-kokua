@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kōkua Privacy Checkup · Crypto Kōkua</title>
+<meta name="description" content="A free privacy checkup for crypto holders and for Kūpuna scam protection. Answer yes, no, or not sure and get a score and a to-do list. Your answers stay on this device.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=29">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
+<style>
+/* Kōkua Privacy Checkup. Everything is scoped to #pc so it doesn't clash with the shared site styles.
+   Titles use the site font (Plus Jakarta Sans); question text keeps Atkinson Hyperlegible, which is built for low vision.
+   Colors follow the site's light and dark theme switch. */
+#pc{--bg:light-dark(#ffffff,#071b21);--ink:light-dark(#0d2b33,#e4f2f1);--muted:light-dark(#4a676d,#9fbec1);--sea:light-dark(#0a4552,#0a333d);--foam:light-dark(#eaf5f4,#0e2a31);--line:light-dark(#cfe2e0,#22454d);--teal:light-dark(#0a7a77,#4fd1c5);--coral:light-dark(#d9482b,#ff8a70);--coralbg:light-dark(#fff0ec,#3a1d17);--gold:light-dark(#9a6a00,#f2c14e);background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+#pc *{box-sizing:border-box;min-width:0}
+#pc h1,#pc h2,#pc h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+#pc .pc-top{background:var(--sea);color:#f2fbfa;padding:clamp(24px,4vw,48px) max(5vw,16px) 0;position:relative}
+#pc .pc-top .pc-in{max-width:1240px;margin:0 auto;padding-bottom:28px}
+#pc .pc-top h1{font-size:clamp(32px,5vw,50px);text-wrap:balance;max-width:16ch}
+#pc .pc-top p{margin:12px 0 0;max-width:60ch;color:#cfe9e7}
+#pc .lock{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:15px;color:#f2fbfa}
+#pc .lock svg{flex:none}
+#pc .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#pc .tab{font:700 16px/1 "Atkinson Hyperlegible",sans-serif;min-height:48px;padding:0 20px;border-radius:12px 12px 0 0;border:0;background:rgba(255,255,255,.12);color:#f2fbfa;cursor:pointer}
+#pc .tab[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+#pc .tab:focus-visible,#pc .ans button:focus-visible,#pc .pc-btn:focus-visible,#pc .pc-link:focus-visible,#pc a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#pc .wave{display:block;width:100%;height:18px;margin-top:-1px}
+#pc .pc-main{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 80px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+#pc .sec h2{font-size:24px;margin:32px 0 6px}
+#pc .sec:first-child h2{margin-top:8px}
+#pc .q{border-top:1px solid var(--line);padding:18px 0}
+#pc .q h3{font:700 18px/1.4 "Atkinson Hyperlegible",sans-serif;letter-spacing:0}
+#pc .q .why{margin:6px 0 12px;color:var(--muted);font-size:16px}
+#pc .ans{display:flex;flex-wrap:wrap;gap:8px}
+#pc .ans button{font:700 16px/1 "Atkinson Hyperlegible",sans-serif;min-height:46px;min-width:92px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#pc .ans button:hover{border-color:var(--teal)}
+#pc .ans button[aria-pressed=true][data-v=y]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+#pc .ans button[aria-pressed=true][data-v=n]{background:var(--coral);border-color:var(--coral);color:var(--bg)}
+#pc .ans button[aria-pressed=true][data-v=u]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+#pc .fix{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--coralbg);font-size:16px}
+#pc .fix b{color:var(--coral)}
+#pc aside{position:sticky;top:88px;background:var(--foam);border-radius:18px;padding:24px;max-height:calc(100vh - 108px);overflow:auto}
+#pc .ringbox{position:relative;width:220px;height:220px;margin:0 auto}
+#pc .ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+#pc .ringbox circle{fill:none;stroke-width:14}
+#pc #arc{stroke:var(--teal);stroke-linecap:round;transition:stroke-dasharray .6s ease}
+#pc .ringtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#pc .ringtxt strong{font:800 clamp(44px,6vw,60px)/1 "Plus Jakarta Sans",sans-serif}
+#pc .ringtxt span{font-size:15px;color:var(--muted)}
+#pc .grade{text-align:center;font:800 22px/1.2 "Plus Jakarta Sans",sans-serif;margin:14px 0 4px}
+#pc .counts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--muted);margin-bottom:18px}
+#pc .counts b{white-space:nowrap}
+#pc #todo h2{font-size:22px;margin:0 0 8px}
+#pc #todo ol{margin:0;padding-left:22px}
+#pc #todo li{margin:0 0 12px;font-size:16px}
+#pc #todo li small{display:block;color:var(--muted);font-size:14px}
+#pc .pc-tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+#pc .pc-tag.hi{background:var(--coral);color:var(--bg)}
+#pc .pc-tag.un{background:var(--gold);color:var(--bg)}
+#pc .pc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#pc .pc-btn{font:700 16px/1 "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+#pc .pc-btn.solid{background:var(--ink);color:var(--bg)}
+#pc .pc-link{display:inline-block;margin-top:12px;padding:6px 0;background:none;border:0;color:var(--teal);font:700 16px/1.3 "Atkinson Hyperlegible",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#pc .done{color:var(--teal);font-weight:700}
+#pc .help{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+#pc .help h3{font-size:18px;margin-bottom:6px}
+#pc .help ul{margin:0;padding-left:20px}
+#pc .how{grid-column:1/-1;border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:24px}
+#pc .how h2{grid-column:1/-1;font-size:28px}
+#pc .how div{background:var(--foam);border-radius:14px;padding:18px}
+#pc .how h3{font-size:19px;margin-bottom:6px}
+#pc .how p{margin:0;font-size:16px}
+#pc .pc-foot{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 48px;margin:0}
+#pc #bar{display:none}
+/* print-only pieces are hidden on screen */
+#pc .pc-printmeta,#pc .pc-yours,#pc-blank{display:none}
+@media(max-width:900px){#pc .pc-main{grid-template-columns:minmax(0,1fr);gap:24px}#pc aside{position:static;max-height:none;order:-1}#pc .qs{order:0}#pc .ringbox{width:180px;height:180px}#pc #bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--sea);color:#f2fbfa;font-weight:700}#pc #bar a{color:#f2fbfa;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.15);text-decoration:none}.ftr{padding-bottom:96px}}
+@media(prefers-reduced-motion:reduce){#pc #arc{transition:none}}
+
+/* ---------- printing: "Print or save as PDF" ---------- */
+@media print{
+ @page{margin:14mm}
+ html,body{background:#fff!important;color:#000!important}
+ .hdr,.ticker,.mnav,.ftr,dialog{display:none!important}
+ #pc{color-scheme:light;background:#fff;color:#000;font-size:12pt}
+ #pc .tabs,#pc .wave,#pc #bar,#pc button,#pc .pc-btns,#pc .pc-link,#pc #copied,#pc .ans,#pc .help,#pc .how,#pc .pc-top p:not(.pc-printmeta),#pc .lock,#pc .pc-foot{display:none!important}
+ #pc .pc-top{background:none;color:#000;padding:0}
+ #pc .pc-top .pc-in{padding-bottom:6pt}
+ #pc .pc-top h1{font-size:24pt;max-width:none}
+ #pc .pc-top p.pc-printmeta{display:block;margin:6pt 0 0;font-size:13pt;color:#000}
+ #pc .pc-printmeta b{font-size:15pt}
+ #pc .pc-main{display:flex;flex-direction:column;gap:0;padding:0;max-width:none}
+ #pc .pc-main aside{order:-1}
+ #pc aside{position:static;max-height:none;overflow:visible;background:none;border:1px solid #999;border-radius:10px;padding:12pt;margin:10pt 0 6pt}
+ #pc .ringbox{width:120px;height:120px}
+ #pc .ringtxt strong{font-size:28pt}
+ #pc .ringbox,#pc .pc-tag,#pc .fix{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #pc .q{break-inside:avoid;padding:8pt 0}
+ #pc .sec h2{font-size:16pt;margin:14pt 0 4pt;break-after:avoid}
+ #pc .q .why{margin:3pt 0 4pt}
+ #pc .pc-yours{display:block;margin:4pt 0 0;font-size:12pt}
+ #pc #todo li{break-inside:avoid}
+ /* "Print a blank checklist": only the blank sheet prints */
+ html.pc-blankmode #pc{display:none!important}
+ html.pc-blankmode #pc-blank{display:block!important;color:#000;font:18pt/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
+}
+#pc-blank h1{font:800 28pt/1.1 "Plus Jakarta Sans",system-ui,sans-serif;margin:0}
+#pc-blank .bl-name{font-size:20pt;font-weight:700;margin:6pt 0 0}
+#pc-blank .bl-date{margin:10pt 0 4pt}
+#pc-blank h2{font:800 20pt/1.15 "Plus Jakarta Sans",system-ui,sans-serif;margin:20pt 0 4pt;break-after:avoid}
+#pc-blank .bl-q{border-top:1.5px solid #888;padding:10pt 0;break-inside:avoid}
+#pc-blank .bl-q h3{font:700 18pt/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;margin:0}
+#pc-blank .bl-why{margin:4pt 0 8pt;font-size:16pt;color:#333}
+#pc-blank .bl-boxes{display:flex;flex-wrap:wrap;gap:10pt 30pt;font-size:18pt;font-weight:700}
+#pc-blank .bl-boxes span{display:inline-flex;align-items:center;gap:8pt}
+#pc-blank .bl-boxes i{display:inline-block;width:22pt;height:22pt;border:2.5px solid #000;border-radius:3pt}
+#pc-blank .bl-foot{margin-top:18pt;font-size:13pt;color:#333}
+</style>
+</head>
+<body>
+<div id="pc">
+<section class="pc-top" aria-labelledby="pch">
+  <div class="pc-in">
+    <h1 id="pch">Kōkua Privacy Checkup</h1>
+    <p>Answer each question with yes, no, or not sure. Your score and a personal to-do list update as you go, with the most important fixes first.</p>
+    <p class="pc-printmeta"><b id="pmName"></b><br><span id="pmDate"></span></p>
+    <div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>Your answers stay on this device. Nothing is sent or saved.</div>
+    <div class="tabs" role="group" aria-label="Choose a checklist">
+      <button class="tab" id="tab-crypto" data-t="crypto" aria-pressed="true">Crypto holders</button>
+      <button class="tab" id="tab-kupuna" data-t="kupuna" aria-pressed="false">Kūpuna scam protection</button>
+    </div>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--sea)" d="M0 0h1200v6c-100 10-200 10-300 0s-200-10-300 0-200 10-300 0S100-4 0 6Z"/></svg>
+
+<main id="main" class="pc-main">
+  <section class="qs">
+    <div id="qs"></div>
+  </section>
+
+  <aside aria-live="polite">
+    <div class="ringbox">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="var(--line)"/><circle id="arc" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="0 100"/></svg>
+      <div class="ringtxt"><strong id="pct">0%</strong><span>protected</span></div>
+    </div>
+    <p class="grade" id="grade"></p>
+    <div class="counts" id="counts"></div>
+    <div id="todo"></div>
+    <div class="pc-btns"><button class="pc-btn solid" id="copy">Copy my to-do list</button><button class="pc-btn" id="print">Print or save as PDF</button><button class="pc-btn" id="reset">Clear answers</button></div>
+    <p id="copied" class="done" hidden>Copied. Paste it into a note or email to yourself.</p>
+    <button type="button" class="pc-link" id="blank">Print a blank checklist</button>
+    <div class="help" id="help"></div>
+  </aside>
+
+  <section class="how" aria-labelledby="howh">
+    <h2 id="howh">How this checkup works</h2>
+    <div><h3>It runs on your device</h3><p>The whole checkup is one web page. The scoring happens inside your own phone or computer's browser, not on a server.</p></div>
+    <div><h3>Nothing is collected</h3><p>There is no sign-up, no database, and no tracking. Close or refresh the page and your answers are gone for good.</p></div>
+    <div><h3>Keep your results</h3><p>Tap "Copy my to-do list" and paste it somewhere private, like a note on your phone, so you can work through it at your own pace.</p></div>
+  </section>
+</main>
+<p class="pc-foot">A free tool from Crypto Kōkua by ShakaSoftware LLC, Kapolei, Hawaiʻi. General education only, not legal or financial advice.</p>
+<div id="bar"><span id="bartxt"></span><a href="#todo">See my list</a></div>
+</div>
+<section id="pc-blank" aria-hidden="true"></section>
+
+<script src="/js/data.js?v=29"></script>
+<script src="/js/site.js?v=29"></script>
+<script>
+/* Privacy: this checkup keeps answers only in memory (the S object below). It never writes them to
+   localStorage, sessionStorage, cookies or IndexedDB, has no form, and never sends them anywhere. */
+{
+const T={
+crypto:{label:'Crypto holders',sections:[
+{h:'Your phone and email',q:[
+{id:'c1',w:3,t:'Have you set a port-out PIN or number lock with your phone carrier?',why:'A SIM swap moves your number to a thief\'s phone, and then your text codes go to them.',fix:'Call your carrier or open its app and ask for a port-out PIN or number lock.'},
+{id:'c2',w:3,t:'Do your exchanges use an authenticator app, passkey, or security key instead of text-message codes?',why:'Text codes are the easiest kind of 2FA to steal.',fix:'Switch 2FA on every exchange to an authenticator app, passkey, or hardware key.'},
+{id:'c3',w:2,t:'Do you use an email address only for crypto accounts, one you never share?',why:'If scammers don\'t know your login email, they have a much harder time targeting your accounts.',fix:'Create a new email used only for exchanges and move your accounts to it.'},
+{id:'c4',w:3,t:'Is every exchange password unique and stored in a password manager?',why:'One leaked password gets tried on every site you use.',fix:'Set up a password manager and change any reused passwords, starting with email and exchanges.'}]},
+{h:'Your exchange accounts',q:[
+{id:'c5',w:3,t:'Have you turned on withdrawal address allowlisting wherever your exchange offers it?',why:'Even if someone gets into your account, they can only send funds to addresses you approved.',fix:'Turn on address allowlisting in each exchange\'s security settings.'},
+{id:'c6',w:1,t:'Have you set an anti-phishing code so you can tell real exchange emails from fakes?',why:'Real emails will show your secret code. Fake ones won\'t.',fix:'Set an anti-phishing code in each exchange that offers one.'},
+{id:'c7',w:3,t:'Do you know real support will never ask for your seed phrase or tell you to move funds to a "safe" wallet?',why:'Fake support agents are one of the most common ways holders lose everything.',fix:'Make it a rule: anyone asking for your seed phrase or to move funds is a scammer. Hang up and contact support yourself.'}]},
+{h:'Wallets and seed phrase',q:[
+{id:'c8',w:3,t:'Is your seed phrase written down offline and never photographed, typed, or saved to the cloud?',why:'A seed phrase in your photos, notes app, or email can be stolen without you ever knowing.',fix:'Write the seed phrase on paper or metal, delete any digital copies, and store it somewhere safe.'},
+{id:'c9',w:1,t:'Did you buy your hardware wallet straight from the maker, and ship it somewhere other than home if you could?',why:'Customer lists from wallet sellers have leaked before, linking names to home addresses.',fix:'Next time, order from the maker only and consider a mailbox service or pickup location.'},
+{id:'c10',w:2,t:'Do you revoke old token approvals and avoid signing transactions you don\'t understand?',why:'Wallet drainers trick you into signing approvals that let them empty your wallet later.',fix:'Review and revoke old approvals with a trusted approval checker, and never sign something you can\'t read.'}]},
+{h:'Your footprint',q:[
+{id:'c11',w:3,t:'Do you keep your holdings off social media, with no wallet addresses or balance screenshots posted?',why:'Showing off holdings is how criminals pick targets, online and at the front door.',fix:'Delete old posts that show balances or addresses, and stop talking amounts in public.'},
+{id:'c12',w:2,t:'Have you opted out of the major people-search sites that list your home address?',why:'These sites let anyone find your address, phone, and relatives in minutes.',fix:'Search your name, then use the opt-out pages on Whitepages, Spokeo, BeenVerified, and Radaris first.'},
+{id:'c13',w:2,t:'Is your credit frozen at Equifax, Experian, and TransUnion?',why:'A freeze stops new accounts being opened in your name. It is free.',fix:'Freeze your credit at all three bureaus online. You can lift it any time you need to.'},
+{id:'c14',w:1,t:'Does someone you trust know how to reach your crypto if something happens to you, without holding your seed phrase today?',why:'Crypto with no plan is often lost forever when the owner passes.',fix:'Write an inheritance plan with your estate documents that explains where to find access, not the seed itself.'}]}],
+help:{h:'If something goes wrong',items:['Report crypto theft and scams to the FBI at ic3.gov.','Contact your exchange through its official app or website only.','Lock your credit and change passwords right away.']}},
+kupuna:{label:'Kūpuna scam protection',sections:[
+{h:'Phone calls and messages',q:[
+{id:'k1',w:3,t:'Does your ʻohana have a code word to prove a caller in trouble is really family?',why:'The "grandparent scam" uses a scared voice, sometimes a fake AI voice, asking for money fast.',fix:'Pick a family code word together and agree that no one sends money without it.'},
+{id:'k2',w:3,t:'If someone calls saying they are from Social Security, Medicare, the IRS, or your bank, do you hang up and call the number on your card?',why:'Scammers fake caller ID to look like real offices.',fix:'Hang up every time and call back using the number on your card, statement, or the official website.'},
+{id:'k3',w:3,t:'Do you know that anyone asking you to pay with gift cards, a wire, or a Bitcoin ATM is a scammer, every time?',why:'Real agencies and businesses never ask for these. Once sent, the money is almost always gone.',fix:'Make it a rule: gift cards, wires, or Bitcoin ATMs for a "bill" or "fine" means stop and call family.'},
+{id:'k4',w:2,t:'Do you avoid tapping links in texts or emails about packages, refunds, or account problems?',why:'These links lead to fake sites that steal passwords and card numbers.',fix:'Don\'t tap. Open the company\'s app or type its website yourself to check.'}]},
+{h:'Money and identity',q:[
+{id:'k5',w:2,t:'Is your credit frozen at Equifax, Experian, and TransUnion?',why:'A freeze stops anyone opening new credit in your name. It is free.',fix:'Freeze your credit at all three bureaus. A family member can help you do it online.'},
+{id:'k6',w:2,t:'Have you created your own my Social Security account online?',why:'If you don\'t claim your account, a scammer can create one in your name and redirect your benefits.',fix:'Create your my Social Security account at ssa.gov, with help from someone you trust if needed.'},
+{id:'k7',w:2,t:'Do you get a text or email alert for every charge on your bank and credit cards?',why:'Alerts let you catch fraud the same day, not weeks later.',fix:'Turn on transaction alerts in your bank and card apps, or ask the bank to set them up.'},
+{id:'k8',w:1,t:'Have you named a trusted contact with your bank or brokerage?',why:'The bank can reach this person if something looks wrong with your account.',fix:'Ask your bank and brokerage to add a trusted contact person.'},
+{id:'k9',w:2,t:'Do you guard your Medicare number like a credit card, and check statements for care you never got?',why:'Medicare fraud uses your number to bill for fake services.',fix:'Only give your Medicare number to your own doctors, and read each statement when it arrives.'}]},
+{h:'Computer, mail, and home',q:[
+{id:'k10',w:3,t:'Do you close pop-ups saying your computer has a virus, and never let a stranger connect to your computer?',why:'"Tech support" scammers use fake warnings to get into your computer and bank accounts.',fix:'Never call the number in a pop-up. Close the browser and ask family or a trusted shop for help.'},
+{id:'k11',w:1,t:'Are your passwords different for each account, kept in a password manager or a password book at home?',why:'One stolen password can open many accounts if they are all the same.',fix:'Use a password manager, or a paper password book kept safely at home, with a different password for each account.'},
+{id:'k12',w:1,t:'Do you shred old statements and use USPS Informed Delivery to see your mail before it arrives?',why:'Stolen mail is still a common way identities are stolen.',fix:'Shred papers with account numbers and sign up for Informed Delivery at usps.com.'},
+{id:'k13',w:1,t:'Are you on the Do Not Call list, and have you removed yourself from people-search sites?',why:'Fewer listings means fewer scam calls and less of your information for sale.',fix:'Register at donotcall.gov, then opt out of the big people-search sites with help from family.'},
+{id:'k14',w:3,t:'Do you have a trusted person you always call before sending money to anyone in a hurry?',why:'Scams depend on rushing you. A quick call to someone you trust breaks the spell.',fix:'Choose one person, tell them they are your money check, and keep their number by the phone.'}]}],
+help:{h:'Help in Hawaiʻi',items:['Hawaiʻi Office of Consumer Protection','Hawaiʻi Senior Medicare Patrol','AARP Fraud Watch Network helpline','Check current phone numbers on each official website.']}}
+};
+const S={track:'crypto',a:{crypto:{},kupuna:{}}};
+const $=id=>document.getElementById(id);
+const all=t=>T[t].sections.flatMap(s=>s.q);
+const L={y:'Yes',n:'No',u:'Not sure'};
+function drawQs(){
+  const a=S.a[S.track];
+  $('qs').innerHTML=T[S.track].sections.map(s=>`<div class="sec"><h2>${s.h}</h2>${s.q.map(q=>`<div class="q" id="q-${q.id}"><h3>${q.t}</h3><p class="why">${q.why}</p><div class="ans" role="group" aria-label="Answer">${['y','n','u'].map(v=>`<button id="${q.id}-${v}" data-q="${q.id}" data-v="${v}" aria-pressed="${a[q.id]===v}">${L[v]}</button>`).join('')}</div><p class="pc-yours">Your answer: <b>${a[q.id]?L[a[q.id]]:'Not answered'}</b></p>${a[q.id]&&a[q.id]!=='y'?`<p class="fix"><b>Fix:</b> ${q.fix}</p>`:''}</div>`).join('')}</div>`).join('');
+}
+function drawResult(){
+  const a=S.a[S.track],qs=all(S.track);
+  const tot=qs.reduce((n,q)=>n+q.w,0),got=qs.reduce((n,q)=>n+(a[q.id]==='y'?q.w:0),0);
+  const pct=Math.round(got/tot*100);
+  const yes=qs.filter(q=>a[q.id]==='y').length,todo=qs.filter(q=>a[q.id]&&a[q.id]!=='y'),left=qs.filter(q=>!a[q.id]).length;
+  $('arc').setAttribute('stroke-dasharray',pct+' 100');
+  $('arc').style.stroke=pct<50?'var(--coral)':pct<80?'var(--gold)':'var(--teal)';
+  $('pct').textContent=pct+'%';
+  $('grade').textContent=yes===0&&todo.length===0?'Answer a question to begin':pct===100?'Locked down':pct>=80?'Well protected':pct>=50?'Getting there':'Wide open';
+  $('counts').innerHTML=`<b>${yes} done</b><b>${todo.length} to do</b><b>${left} not answered</b>`;
+  const sorted=todo.slice().sort((x,y)=>y.w-x.w);
+  $('todo').innerHTML=`<h2>Your to-do list</h2>`+(sorted.length?`<ol>${sorted.map(q=>`<li>${q.fix}${q.w===3?'<span class="pc-tag hi">Top priority</span>':''}${a[q.id]==='u'?'<span class="pc-tag un">Not sure</span>':''}<small>${q.t}</small></li>`).join('')}</ol>`:`<p class="done">${yes?'Nothing left to fix. Nicely done.':'Your fixes will appear here as you answer.'}</p>`);
+  const h=T[S.track].help;
+  $('help').innerHTML=`<h3>${h.h}</h3><ul>${h.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  $('bartxt').textContent=`${pct}% protected, ${todo.length} to do`;
+  S.list=sorted;
+}
+function render(){
+  for(const b of document.querySelectorAll('#pc .tab'))b.setAttribute('aria-pressed',b.dataset.t===S.track);
+  drawQs();drawResult();$('copied').hidden=true;
+}
+document.querySelector('#pc .tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.track=b.dataset.t;render();});
+$('qs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-q]');if(!b)return;
+  const a=S.a[S.track];a[b.dataset.q]=a[b.dataset.q]===b.dataset.v?undefined:b.dataset.v;
+  const id=b.id;drawQs();drawResult();const nb=$(id);if(nb)nb.focus({preventScroll:true});
+});
+function clear(){S.a[S.track]={};render();window.scrollTo({top:0});}
+$('reset').addEventListener('click',clear);
+$('copy').addEventListener('click',async()=>{
+  const txt=`${T[S.track].label} privacy to-do list (Crypto Kōkua)\n\n`+(S.list.length?S.list.map((q,i)=>`${i+1}. ${q.fix}`).join('\n'):'Nothing left to fix.');
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste it into a note or email to yourself.';}
+  catch(err){$('copied').textContent='Copy was blocked here. Select the list above and copy it by hand.';}
+  $('copied').hidden=false;
+});
+
+/* printing (nothing is saved or sent; the browser's own print dialog does the work) */
+const today=()=>new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const root=document.documentElement;
+const fillMeta=()=>{$('pmName').textContent=T[S.track].label;$('pmDate').textContent=today();};
+addEventListener('beforeprint',fillMeta);
+addEventListener('afterprint',()=>root.classList.remove('pc-blankmode'));
+$('print').addEventListener('click',()=>{root.classList.remove('pc-blankmode');fillMeta();window.print();});
+$('blank').addEventListener('click',()=>{
+  const t=T[S.track];
+  $('pc-blank').innerHTML=`<h1>Kōkua Privacy Checkup</h1><p class="bl-name">${t.label}</p><p class="bl-date">Date: ______________________</p>`+
+    t.sections.map(s=>`<h2>${s.h}</h2>${s.q.map(q=>`<div class="bl-q"><h3>${q.t}</h3><p class="bl-why">Why it matters: ${q.why}</p><div class="bl-boxes"><span><i></i>Yes</span><span><i></i>No</span><span><i></i>Not sure</span></div></div>`).join('')}`).join('')+
+    `<p class="bl-foot">A free tool from Crypto Kōkua by ShakaSoftware LLC, Kapolei, Hawaiʻi. Take the checkup online at cryptokokua.com/privacy-checkup.</p>`;
+  root.classList.add('pc-blankmode');
+  window.print();
+});
+render();
+}
+</script>
+</body>
+</html>

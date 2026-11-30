@@ -29,7 +29,8 @@ const NAV=[
    {h:'Ask AI',links:[['Ask Claude, ChatGPT or Perplexity','learn.html#ask-ai','','Any question, filled in for you']]},
    {h:'Downloads',links:[['Free starter guide (PDF)','downloads/Crypto_Kokua_Starter_Guide.pdf','','Print it or email it'],['Starter guide (web page)','downloads/Crypto_Kokua_Starter_Guide.html','','Read it in your browser'],['Robinhood lesson (PDF)','downloads/Crypto_Kokua_Robinhood_Lesson.pdf','','Print it or email it'],['Prediction markets lesson (PDF)','downloads/Crypto_Kokua_Prediction_Markets_Lesson.pdf','','Kalshi and Polymarket'],['Install the app','#install','','Chrome, Brave, iPhone']]}]},
  {label:'Company',cols:[
-   {h:'About',links:[['About Crypto Kōkua','index.html#about','','Why this site exists'],['Shaka Software LLC','https://shakasoftware.com','','Veteran-owned, Kapolei'],['Services','services.html','','Video setup help and guides'],['Transparency','transparency.html','','How this site works']]}]}
+   {h:'About',links:[['About Crypto Kōkua','index.html#about','','Why this site exists'],['Shaka Software LLC','https://shakasoftware.com','','Veteran-owned, Kapolei'],['Services','services.html','','Video setup help and guides'],['Transparency','transparency.html','','How this site works']]}]},
+ {label:'Free Privacy Checkup',href:'/privacy-checkup'}
 ];
 const linkHTML=([t,h,id,sub])=>id==='soon'?`<a class="soon" href="#" tabindex="-1">${t}</a>`:`<a href="${h}"${id?` data-open="${id}"`:''}${/^https?:/.test(h)?' target="_blank" rel="noopener"':''}${/\.pdf$/.test(h)?' download':''}>${t}${sub?`<span>${sub}</span>`:''}</a>`;
 
@@ -37,7 +38,7 @@ const linkHTML=([t,h,id,sub])=>id==='soon'?`<a class="soon" href="#" tabindex="-
 const hdr=document.createElement('header');hdr.className='hdr';
 hdr.innerHTML=`<div class="in">
  <a class="logo" href="index.html"><img src="icons/icon.svg" alt="">Crypto Kōkua</a>
- <ul class="nav">${NAV.map((n,i)=>`<li data-i="${i}"><button class="top" aria-expanded="false">${n.label}${chev}</button><div class="mega">${n.cols.map(c=>`<div class="col"><h5>${c.h}</h5>${c.links.map(linkHTML).join('')}</div>`).join('')}</div></li>`).join('')}</ul>
+ <ul class="nav">${NAV.map((n,i)=>n.href?`<li><a class="top" href="${n.href}"${page===n.href.slice(1)?' aria-current="page"':''}>${n.label}</a></li>`:`<li data-i="${i}"><button class="top" aria-expanded="false">${n.label}${chev}</button><div class="mega">${n.cols.map(c=>`<div class="col"><h5>${c.h}</h5>${c.links.map(linkHTML).join('')}</div>`).join('')}</div></li>`).join('')}</ul>
  <div class="right">
   <button class="icb" id="voiceBtn" aria-label="Voice settings">${svgI('<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>')}<span class="lbl">Voice</span></button>
   <button class="icb" id="themeBtn" aria-label="Switch theme">${svgI('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')}</button>
@@ -46,10 +47,10 @@ hdr.innerHTML=`<div class="in">
  </div></div>`;
 const ticker=document.createElement('div');ticker.className='ticker';ticker.setAttribute('aria-label','Market prices');ticker.innerHTML='<div class="track" id="tickTrack"></div>';
 const mnav=document.createElement('nav');mnav.className='mnav';mnav.setAttribute('aria-label','Mobile menu');
-mnav.innerHTML=NAV.map(n=>`<details><summary>${n.label}</summary>${n.cols.map(c=>`<h5>${c.h}</h5>${c.links.map(linkHTML).join('')}`).join('')}</details>`).join('');
+mnav.innerHTML=NAV.map(n=>n.href?`<a class="mtop" href="${n.href}">${n.label}</a>`:`<details><summary>${n.label}</summary>${n.cols.map(c=>`<h5>${c.h}</h5>${c.links.map(linkHTML).join('')}`).join('')}</details>`).join('');
 document.body.prepend(hdr,ticker,mnav);
-const closeMenus=()=>$$('.nav li').forEach(li=>{li.classList.remove('open');$('.top',li).setAttribute('aria-expanded','false')});
-$$('.nav li').forEach(li=>{
+const closeMenus=()=>$$('.nav li[data-i]').forEach(li=>{li.classList.remove('open');$('.top',li).setAttribute('aria-expanded','false')});
+$$('.nav li[data-i]').forEach(li=>{
   const b=$('.top',li);
   b.addEventListener('click',e=>{e.stopPropagation();const o=li.classList.contains('open');closeMenus();if(!o){li.classList.add('open');b.setAttribute('aria-expanded','true')}});
   li.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){closeMenus();li.classList.add('open')}});
