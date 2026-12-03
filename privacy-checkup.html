@@ -121,6 +121,14 @@
 #pc-blank .bl-boxes span{display:inline-flex;align-items:center;gap:8pt}
 #pc-blank .bl-boxes i{display:inline-block;width:22pt;height:22pt;border:2.5px solid #000;border-radius:3pt}
 #pc-blank .bl-foot{margin-top:18pt;font-size:13pt;color:#333}
+ #pc .fr{grid-column:1/-1;margin-top:8px}
+#pc .fr h2{font-size:clamp(24px,3vw,30px);margin:0 0 14px}
+#pc .fr-card{background:var(--foam);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:640px}
+#pc .fr-card h3{margin:4px 0 2px;font-size:22px}
+#pc .fr-k{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#pc .fr-by{margin:0 0 10px;color:var(--muted);font-size:15px}
+#pc .fr-card a{display:inline-flex;align-items:center;text-decoration:none;margin-top:6px}
+@media print{#pc .fr{display:none}}
 </style>
 </head>
 <body>
@@ -164,7 +172,15 @@
     <div><h3>Nothing is collected</h3><p>There is no sign-up, no database, and no tracking. Close or refresh the page and your answers are gone for good.</p></div>
     <div><h3>Keep your results</h3><p>Tap "Copy my to-do list" and paste it somewhere private, like a note on your phone, so you can work through it at your own pace.</p></div>
   </section>
+  <!-- Further reading. Stays hidden until the Amazon link below is filled in. -->
+  <section class="fr" id="fr" aria-labelledby="frh" hidden>
+    <h2 id="frh">Further reading</h2>
+    <div class="fr-card"><p class="fr-k">Book</p><h3>Hold Quietly</h3><p class="fr-by">by Key Lawson</p>
+      <p>A practical guide to privacy and safety for crypto holders: keep your holdings quiet, lock down your accounts, and know what to do if something goes wrong.</p>
+      <a class="pc-btn solid" id="fr-link" target="_blank" rel="noopener">See it on Amazon &#8599;</a></div>
+  </section>
 </main>
+<script>(function(){var HOLD_QUIETLY_URL='';if(!HOLD_QUIETLY_URL)return;document.getElementById('fr-link').href=HOLD_QUIETLY_URL;document.getElementById('fr').hidden=false;})();</script>
 <p class="pc-foot">A free tool from Crypto Kōkua by ShakaSoftware LLC, Kapolei, Hawaiʻi. General education only, not legal or financial advice.</p>
 <div id="bar"><span id="bartxt"></span><a href="#todo">See my list</a></div>
 </div>
