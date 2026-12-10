@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services · Crypto Kōkua</title>
-<meta name="description" content="One-on-one video setup help, patient Kūpuna crypto help with scam checks, and printed or custom crypto guides from David Cantrell of Shaka Software LLC.">
+<meta name="description" content="One-on-one video setup help, patient Kūpuna crypto help with scam checks, and printed or custom crypto guides from David at Shaka Software LLC.">
 <meta name="theme-color" content="#0b0a0f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 <main id="main">
 <section class="hero t-night"><div class="wrap">
  <span class="kicker">Services</span><h1>Get a hand from a real person.</h1>
- <p class="lead" style="margin-top:16px">Hi, I'm David Cantrell. I've invested in crypto for years and used to teach friends at my kitchen table. Now I help people by <b>video call</b>, from setting up your first exchange to keeping your coins safe from scams, at whatever pace suits you.</p>
+ <p class="lead" style="margin-top:16px">Hi, I'm David. I've invested in crypto for years and used to teach friends at my kitchen table. Now I help people by <b>video call</b>, from setting up your first exchange to keeping your coins safe from scams, at whatever pace suits you.</p>
  <div class="btns"><a class="btn pri" href="#request">Request help</a><a class="btn ghost" href="#scam">Is this message a scam?</a></div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -68,7 +68,7 @@
  <div class="pgrid three" id="payG" style="margin-top:22px"></div>
  <div id="cryptoPay" style="margin-top:26px"></div>
  <div class="box warn" style="margin-top:22px"><b class="l">Paying in crypto</b>Double-check the first and last few characters of the address against the one in my email, and send on the network listed. Crypto sent to the wrong address or network can't be recovered. For larger amounts, send a small test first. I'll confirm the dollar amount in your coin at the time you pay.</div>
- <p class="small mut" style="margin-top:12px">Payments go to David Cantrell for Shaka Software LLC. Crypto received counts as income for me, and the dollar value on the day you pay is what I record.</p>
+ <p class="small mut" style="margin-top:12px">Payments go to David for Shaka Software LLC. Crypto received counts as income for me, and the dollar value on the day you pay is what I record.</p>
 </div></section>
 <section class="band" id="request"><div class="wrap split" style="align-items:start">
  <div><span class="kicker">Request help</span><h2>Tell me what you need.</h2>
@@ -111,7 +111,7 @@ const PAY={
  venmo:'Crusher10',          // Venmo username without the @, for example 'ShakaSoftware'
  zelle:'shakasoftware1@gmail.com',
  zelleTag:'crusher78',          // Zelle email or phone, for example 'shakasoftware1@gmail.com'
- zelleName:'David Cantrell',
+ zelleName:'David',
  crypto:[           // [coin, network, address, note]
   ['Bitcoin (BTC)','Bitcoin network','bc1qeyx3n2lvfakzd6v8pw67v5usdu980n32vuvv0d'],
   ['Ethereum (ETH)','Ethereum mainnet','0xf3210B291fb9Ff2b860fcBEc5666AE5b1AbF833F','Send ETH on Ethereum mainnet only, not Base, Arbitrum or another network.'],
@@ -124,8 +124,8 @@ const {$}=CK;const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;
 const qr=t=>{try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return''}};
 const copyBtn=t=>`<button class="btn sm" type="button" data-copy="${esc(t)}">Copy</button>`;
 const cards=[];
-if(PAY.venmo)cards.push(`<article class="pc"><div><h3>Venmo</h3><div class="kind">@${esc(PAY.venmo)} · David Cantrell</div></div><div style="width:150px;background:#fff;border-radius:12px;padding:6px">${qr('https://venmo.com/u/'+PAY.venmo)}</div><p>Scan with your phone camera or search <b>@${esc(PAY.venmo)}</b> in Venmo. Add "Crypto Kōkua" and your name in the note.</p><div class="act"><a class="btn pri sm" href="https://venmo.com/u/${encodeURIComponent(PAY.venmo)}" target="_blank" rel="noopener">Open Venmo ↗</a>${copyBtn('@'+PAY.venmo)}</div></article>`);
-if(PAY.zelle)cards.push(`<article class="pc"><div><h3>Zelle</h3><div class="kind">${esc(PAY.zelleName)} · no fees</div></div><p>In your bank's app, choose Zelle and send to:</p><p><b>${esc(PAY.zelle)}</b></p>${PAY.zelleTag?`<p class="small">Zelle tag: <b>${esc(PAY.zelleTag)}</b></p>`:''}<p class="small mut">Confirm the name shows as ${esc(PAY.zelleName)} before sending. Add "Crypto Kōkua" and your name in the memo.</p><div class="act">${copyBtn(PAY.zelle)}</div></article>`);
+if(PAY.venmo)cards.push(`<article class="pc"><div><h3>Venmo</h3><div class="kind">@${esc(PAY.venmo)} · David</div></div><div style="width:150px;background:#fff;border-radius:12px;padding:6px">${qr('https://venmo.com/u/'+PAY.venmo)}</div><p>Scan with your phone camera or search <b>@${esc(PAY.venmo)}</b> in Venmo. Add "Crypto Kōkua" and your name in the note.</p><div class="act"><a class="btn pri sm" href="https://venmo.com/u/${encodeURIComponent(PAY.venmo)}" target="_blank" rel="noopener">Open Venmo ↗</a>${copyBtn('@'+PAY.venmo)}</div></article>`);
+if(PAY.zelle)cards.push(`<article class="pc"><div><h3>Zelle</h3><div class="kind">${esc(PAY.zelleName)} · no fees</div></div><p>In your bank's app, choose Zelle and send to:</p><p><b>${esc(PAY.zelle)}</b></p>${PAY.zelleTag?`<p class="small">Zelle tag: <b>${esc(PAY.zelleTag)}</b></p>`:''}<p class="small mut">Confirm the first name shows as ${esc(PAY.zelleName)} before sending. Add "Crypto Kōkua" and your name in the memo.</p><div class="act">${copyBtn(PAY.zelle)}</div></article>`);
 const cr=PAY.crypto.filter(c=>c[2]);
 $('#payG').innerHTML=cards.join('')||'';
 $('#cryptoPay').innerHTML=cr.length?`<h3>Crypto addresses</h3><div class="pgrid three">${cr.map(([n,net,a,note])=>`<article class="pc"><div><h3>${esc(n)}</h3><div class="kind">${esc(net)}</div></div><div style="width:150px;background:#fff;border-radius:12px;padding:6px">${qr(a)}</div><p style="word-break:break-all;font-family:ui-monospace,monospace;font-size:13px">${esc(a)}</p>${note?`<p class="small mut">${esc(note)}</p>`:''}<div class="act">${copyBtn(a)}</div></article>`).join('')}</div>`:'';
