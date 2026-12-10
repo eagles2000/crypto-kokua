@@ -26,6 +26,7 @@ const NAV=[
  {label:'Tools',cols:[
    {h:'Calculators',links:[['Sell, borrow or Roth','tools.html','','Compare your options'],['Dollar-cost averaging','tools.html#dca','','See what steady buying did']]},
    {h:'Research sites',links:[['DeFi Llama lesson','learn.html#defillama','defillama','TVL, yields, hacks, unlocks'],['Open DeFi Llama','https://defillama.com','','Free DeFi data site'],['Free research tools','tools.html#research','','CoinGecko, CMC, DeFi Llama']]},
+   {h:'Security',links:[['Bitcoin quantum check','/quantum-check','','Is your key already showing?'],['Free Privacy Checkup','/privacy-checkup','','Scores and a to-do list']]},
    {h:'Ask AI',links:[['Ask Claude, ChatGPT or Perplexity','learn.html#ask-ai','','Any question, filled in for you']]},
    {h:'Downloads',links:[['Free starter guide (PDF)','downloads/Crypto_Kokua_Starter_Guide.pdf','','Print it or email it'],['Starter guide (web page)','downloads/Crypto_Kokua_Starter_Guide.html','','Read it in your browser'],['Starter guide paperback','https://www.amazon.com/dp/B0HT36HGV2','','Get it on Amazon'],['Robinhood lesson (PDF)','downloads/Crypto_Kokua_Robinhood_Lesson.pdf','','Print it or email it'],['Prediction markets lesson (PDF)','downloads/Crypto_Kokua_Prediction_Markets_Lesson.pdf','','Kalshi and Polymarket'],['Install the app','#install','','Chrome, Brave, iPhone']]}]},
  {label:'Company',cols:[

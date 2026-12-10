@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiaʻi Bitcoin Quantum Check · Crypto Kōkua</title>
+<meta name="description" content="Free and read-only: paste your Bitcoin addresses to see which ones already show their public key, the kind a future quantum computer could target, with plain-English next steps. Never asks for a seed phrase or private key.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=29">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
+<style>
+/* Kiaʻi Bitcoin Quantum Check. Scoped to #qc so it doesn't clash with the shared site styles.
+   Colors follow the site's light and dark theme switch through light-dark(). */
+#qc{--qbg:light-dark(#f4f7f6,#08181b);--panel:light-dark(#ffffff,#0f2529);--qink:light-dark(#0e1f22,#e6f2f0);--dim:light-dark(#4d6468,#93acaf);--qline:light-dark(#cfe0de,#1f3e43);--sea:light-dark(#0b6e6e,#3cc9bd);--safe:light-dark(#1f8a4c,#4fd68a);--warn:light-dark(#b26b00,#f3b23f);--risk:light-dark(#c0392b,#ff6b5e);--quiet:light-dark(#6b7f82,#7f9699);background:var(--qbg);color:var(--qink)}
+#qc *{box-sizing:border-box;min-width:0}
+#qc h1,#qc h2,#qc h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.02em}
+#qc .wrap2{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+#qc .hero2{padding:clamp(28px,4vw,52px) 0 10px}
+#qc .hero2 h1{font-size:clamp(30px,4.4vw,48px)}
+#qc .hero2 p{max-width:68ch;color:var(--dim);margin:10px 0 0}
+#qc .tool{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:22px}
+@media(max-width:860px){#qc .tool{grid-template-columns:1fr}}
+#qc .card{background:var(--panel);border:1px solid var(--qline);border-radius:16px;padding:18px}
+#qc textarea{width:100%;min-height:170px;border:1px solid var(--qline);border-radius:12px;background:var(--qbg);color:var(--qink);padding:12px;font:16px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+#qc .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#qc .qb{border:1px solid var(--qline);background:var(--panel);color:var(--qink);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font:inherit;transition:.15s}
+#qc .qb:hover{border-color:var(--sea);color:var(--sea)}
+#qc .qb.main{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
+#qc .qb:focus-visible,#qc textarea:focus-visible,#qc input:focus-visible{outline:3px solid color-mix(in srgb,var(--sea) 50%,transparent);outline-offset:2px}
+#qc .chk{display:flex;gap:8px;align-items:center;color:var(--dim);font-size:15px;cursor:pointer}
+#qc .chk input{width:18px;height:18px}
+#qc .note{font-size:14px;color:var(--dim);margin-top:10px}
+#qc .alarm{display:none;margin-top:12px;border:2px solid var(--risk);background:color-mix(in srgb,var(--risk) 10%,transparent);border-radius:12px;padding:12px 14px}
+#qc .alarm b{color:var(--risk)}
+#qc .seal{display:grid;place-items:center;text-align:center;gap:6px}
+#qc .seal svg{width:min(230px,70%);height:auto}
+#qc .seal h2{font-size:26px}
+#qc .seal p{margin:0;color:var(--dim);font-size:15px;max-width:34ch}
+#qc .tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:10px}
+#qc .tally div{background:var(--qbg);border:1px solid var(--qline);border-radius:12px;padding:10px;text-align:left}
+#qc .tally b{display:block;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#qc .tally span{font-size:13px;color:var(--dim)}
+#qc .results{margin-top:26px}
+#qc .results h2{font-size:28px}
+#qc .rep{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--qline);border-left:6px solid var(--c,var(--quiet));border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:box-shadow .15s,transform .15s}
+#qc .rep:hover{box-shadow:0 6px 20px color-mix(in srgb,var(--c,var(--quiet)) 22%,transparent);transform:translateY(-1px)}
+#qc .stamp{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c,var(--quiet));font-size:20px}
+#qc .addr{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#qc .verdict{font-weight:700;color:var(--c,var(--quiet));margin-top:2px}
+#qc .why{color:var(--dim);font-size:15px;margin-top:4px}
+#qc .todo{font-size:15px;margin-top:6px}
+#qc .meta{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#qc .meta b{display:block;font-size:18px}
+#qc .meta span{font-size:12px;color:var(--dim);display:block}
+#qc .pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--qline);color:var(--dim);margin-right:6px}
+@media(max-width:600px){#qc .rep{grid-template-columns:auto minmax(0,1fr)}#qc .meta{grid-column:2;text-align:left}}
+#qc .learn{margin:38px 0 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){#qc .learn{grid-template-columns:1fr}}
+#qc .learn h3{font-size:21px;margin-bottom:8px}
+#qc .learn p,#qc .learn li{color:var(--dim);font-size:15.5px}
+#qc .learn ul{padding-left:18px;margin:8px 0}
+#qc .types{margin:10px 0 0;padding-bottom:56px}
+#qc .types h2{font-size:28px;margin-bottom:10px}
+#qc table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--qline);border-radius:14px;overflow:hidden}
+#qc th,#qc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--qline);vertical-align:top;font-size:15px}
+#qc th{font-size:13px;color:var(--dim);font-weight:700}
+#qc tr:last-child td{border-bottom:0}
+#qc .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#qc .help{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+#qc .help p{margin:0;max-width:62ch}
+@media(max-width:600px){#qc table{font-size:13px}#qc .stack thead{display:none}#qc .stack tr{display:grid;padding-block:10px}#qc .stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em}#qc .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim)}}
+@media (prefers-reduced-motion:reduce){#qc *{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="qc">
+<main id="main" class="wrap2">
+<section class="hero2">
+  <span class="kicker">Free tool · Kiaʻi Quantum Check</span>
+  <h1>Check whether a future quantum computer could target your Bitcoin.</h1>
+  <p>Paste your Bitcoin <b>addresses</b> (the ones you receive to). Kiaʻi (Hawaiian for guardian) reads the public blockchain and tells you, address by address, whether its public key is already visible, what that means, and what to do. It never needs, and you should never type, a seed phrase or private key.</p>
+  <div class="tool">
+    <div class="card">
+      <label for="addrs" style="font-weight:600">Bitcoin addresses, one per line</label>
+      <textarea id="addrs" spellcheck="false" placeholder="bc1q...&#10;3...&#10;1..."></textarea>
+      <div class="row">
+        <button class="qb main" id="go" type="button">Check addresses</button>
+        <button class="qb" id="sample" type="button">Try example addresses</button>
+        <button class="qb" id="clear" type="button">Clear</button>
+      </div>
+      <div class="row"><label class="chk"><input type="checkbox" id="offline"> Type check only (no internet lookup, more private)</label></div>
+      <div class="alarm" id="alarm"></div>
+      <p class="note">Lookups go to the free public explorer mempool.space (blockstream.info as backup). Those services see which addresses you look up. For the most privacy, tick "type check only," or run the lookup from a different network than your wallet.</p>
+    </div>
+    <div class="card seal" aria-live="polite">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="var(--line)" stroke-width="12"/>
+        <circle id="arcSafe" cx="100" cy="100" r="92" fill="none" stroke="var(--safe)" stroke-width="12" stroke-dasharray="0 578" transform="rotate(-90 100 100)"/>
+        <circle id="arcWarn" cx="100" cy="100" r="92" fill="none" stroke="var(--warn)" stroke-width="12" stroke-dasharray="0 578" transform="rotate(-90 100 100)"/>
+        <circle id="arcRisk" cx="100" cy="100" r="92" fill="none" stroke="var(--risk)" stroke-width="12" stroke-dasharray="0 578" transform="rotate(-90 100 100)"/>
+        <path d="M100 42 146 58v34c0 28-19 47-46 58-27-11-46-30-46-58V58z" fill="color-mix(in srgb,var(--sea) 16%,transparent)" stroke="var(--sea)" stroke-width="3"/>
+        <text id="sealTxt" x="100" y="110" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="30" font-weight="700" fill="var(--ink)">?</text>
+      </svg>
+      <h2 id="sealTitle">Waiting for addresses</h2>
+      <p id="sealSub">Results show up here as each address is checked.</p>
+      <div class="tally">
+        <div><b id="tBtc">0</b><span>BTC checked</span></div>
+        <div><b id="tRisk" style="color:var(--risk)">0</b><span>BTC with key showing</span></div>
+        <div><b id="tSafe" style="color:var(--safe)">0</b><span>BTC with key hidden</span></div>
+        <div><b id="tUsd">-</b><span>value showing (USD)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results" id="results" hidden>
+  <div class="row" style="justify-content:space-between;margin:0 0 6px"><h2>Inspection report</h2><button class="qb" id="copy" type="button">Copy report</button></div>
+  <div id="list"></div>
+</section>
+
+<section class="learn">
+  <div class="card"><h3>What the worry is</h3><p>Bitcoin is protected by a key pair. Your <b>public key</b> can safely be seen today. A large enough quantum computer, which does not exist yet, could one day work backward from a visible public key to the private key and move the coins.</p><p>Experts disagree on when, or whether, that machine arrives. The practical step today is simple: don't leave coins sitting where the public key is already showing.</p></div>
+  <div class="card"><h3>When a key is showing</h3><ul><li>You have <b>sent</b> from that address before. Spending reveals the key, and reusing the address keeps coins next to it.</li><li>The address is <b>Taproot</b> (starts with bc1p). Its key is visible as soon as it holds coins.</li><li>Very old coins from 2009 to 2010 that were paid straight to a public key.</li></ul><p>An address that has only ever <b>received</b> (1..., 3..., bc1q...) keeps its key hidden behind a fingerprint until you spend.</p></div>
+  <div class="card"><h3>What to do if yours is showing</h3><ul><li>In your own wallet, create a <b>brand-new receive address</b> you have never used (bc1q is a good choice for long-term savings today).</li><li>Send the coins from the exposed address to the new one.</li><li>Don't reuse addresses after that. Most modern wallets give you a fresh one every time.</li><li>Watch for Bitcoin's upcoming quantum-safe address types and move again when your wallet supports them.</li></ul></div>
+</section>
+<section class="types">
+  <h2>Address types at a glance</h2>
+  <table class="stack"><thead><tr><th>Starts with</th><th>Type</th><th>Key showing?</th><th>Plain English</th></tr></thead><tbody>
+    <tr><td>1</td><td>Legacy (P2PKH)</td><td><span class="dot" style="background:var(--warn)"></span>Only after you spend</td><td>Fine for receiving. Don't keep coins here after sending from it.</td></tr>
+    <tr><td>3</td><td>Nested SegWit or multisig (P2SH)</td><td><span class="dot" style="background:var(--warn)"></span>Only after you spend</td><td>Same rule: hidden until the first spend.</td></tr>
+    <tr><td>bc1q (short)</td><td>Native SegWit (P2WPKH)</td><td><span class="dot" style="background:var(--safe)"></span>Only after you spend</td><td>The common modern choice. Hidden until spent.</td></tr>
+    <tr><td>bc1q (long)</td><td>SegWit script or multisig (P2WSH)</td><td><span class="dot" style="background:var(--safe)"></span>Only after you spend</td><td>Hidden until spent. Used by many vaults.</td></tr>
+    <tr><td>bc1p</td><td>Taproot (P2TR)</td><td><span class="dot" style="background:var(--risk)"></span>Yes, while it holds coins</td><td>Great features, but its key shows as soon as it's funded.</td></tr>
+  </tbody></table>
+    <div class="card help"><p><b>Found a red card?</b> I can walk you through moving those coins to a fresh address on a video call, at your pace, with family welcome. Same rates as a setup session.</p><a class="qb main" href="/services.html#request" style="text-decoration:none;display:inline-grid;place-items:center">Request help</a></div>
+  <p class="note">This tool reports what is visible on the public blockchain. It is educational, not financial or security advice, and it cannot see what wallet software you use.</p>
+</section>
+</main>
+</div>
+<script src="/js/data.js?v=29"></script>
+<script src="/js/site.js?v=29"></script>
+<script>
+{
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const btc = (sats) => (sats / 1e8).toLocaleString(undefined, { maximumFractionDigits: 8 });
+const C = { risk: 'var(--risk)', warn: 'var(--warn)', safe: 'var(--safe)', quiet: 'var(--quiet)' };
+const $ = (id) => document.getElementById(id);
+
+// address type
+function typeOf(raw) {
+  const a = raw.trim();
+  const low = a.toLowerCase();
+  if (/^bc1p[02-9ac-hj-np-z]{58}$/.test(low)) return { a: low, t: 'Taproot (P2TR)', k: 'tr' };
+  if (/^bc1q[02-9ac-hj-np-z]{38}$/.test(low)) return { a: low, t: 'Native SegWit (P2WPKH)', k: 'wpkh' };
+  if (/^bc1q[02-9ac-hj-np-z]{58}$/.test(low)) return { a: low, t: 'SegWit script (P2WSH)', k: 'wsh' };
+  if (/^1[1-9A-HJ-NP-Za-km-z]{25,34}$/.test(a)) return { a, t: 'Legacy (P2PKH)', k: 'pkh' };
+  if (/^3[1-9A-HJ-NP-Za-km-z]{33,34}$/.test(a)) return { a, t: 'Nested SegWit or multisig (P2SH)', k: 'sh' };
+  return null;
+}
+
+// danger detector: seed phrases, private keys, extended private keys
+function danger(text) {
+  const t = text.trim();
+  if (/\b[xyzt]prv[1-9A-HJ-NP-Za-km-z]{100,}/.test(t)) return 'That looks like an <b>extended private key</b> (xprv). Anyone who sees it can take the coins.';
+  if (/(^|\s)[5KL][1-9A-HJ-NP-Za-km-z]{50,51}(\s|$)/.test(t)) return 'That looks like a <b>private key</b>. Anyone who sees it can take the coins.';
+  const words = t.split(/\s+/).filter(w => /^[a-z]{3,8}$/.test(w));
+  if (words.length >= 12 && words.length === t.split(/\s+/).length) return 'That looks like a <b>seed phrase</b> (recovery words). Anyone who sees it can take the coins.';
+  return '';
+}
+function xpubNote(t) { return /\b[xyz]pub[1-9A-HJ-NP-Za-km-z]{100,}/.test(t) ? 'Extended public keys (xpub, ypub, zpub) are not supported yet. Open your wallet\'s address list and paste the addresses that hold coins.' : ''; }
+
+async function lookup(a) {
+  const hosts = ['https://mempool.space/api/address/', 'https://blockstream.info/api/address/'];
+  for (const h of hosts) {
+    try {
+      const r = await fetch(h + encodeURIComponent(a));
+      if (r.status === 400) return { bad: true };
+      if (!r.ok) continue;
+      return await r.json();
+    } catch {}
+  }
+  return null;
+}
+let usd = 0;
+async function price() {
+  try { const r = await fetch('https://mempool.space/api/v1/prices'); const j = await r.json(); usd = Number(j.USD) || 0; } catch { usd = 0; }
+}
+
+function judge(info, d) {
+  if (!d) return { c: 'quiet', s: '?', v: 'Type checked, not looked up', why: info.k === 'tr' ? 'Taproot keys are visible whenever the address holds coins.' : 'This type keeps its key hidden until the first time you send from it. Turn off "type check only" to see if that has happened.', todo: info.k === 'tr' ? 'If this holds long-term savings, consider moving to a fresh bc1q address.' : 'Look it up to know for sure.', bal: 0 };
+  const cs = d.chain_stats || {}, ms = d.mempool_stats || {};
+  const funded = (cs.funded_txo_count || 0) + (ms.funded_txo_count || 0);
+  const spent = (cs.spent_txo_count || 0) + (ms.spent_txo_count || 0);
+  const bal = (cs.funded_txo_sum || 0) + (ms.funded_txo_sum || 0) - (cs.spent_txo_sum || 0) - (ms.spent_txo_sum || 0);
+  const base = { bal, funded, spent };
+  if (!funded) return { ...base, c: 'quiet', s: '0', v: 'Never used', why: 'No coins have ever been sent here, so nothing is showing.', todo: 'Fine to use as a fresh receive address.' };
+  if (info.k === 'tr') {
+    if (bal > 0) return { ...base, c: 'risk', s: '!', v: 'Key showing, coins inside', why: 'Taproot addresses reveal their public key as soon as they hold coins.', todo: 'For long-term savings, move these coins to a fresh bc1q address you have never used.' };
+    return { ...base, c: 'warn', s: '~', v: 'Key showing, now empty', why: 'This Taproot address held coins before, so its key is public. It is empty now.', todo: 'Don\'t send coins here again.' };
+  }
+  if (spent > 0 && bal > 0) return { ...base, c: 'risk', s: '!', v: 'Key showing, coins inside', why: 'You have sent from this address before, which put its public key on the blockchain, and coins are still sitting here.', todo: 'Move these coins to a brand-new address you have never used, and stop reusing this one.' };
+  if (spent > 0) return { ...base, c: 'warn', s: '~', v: 'Key showing, now empty', why: 'This address was spent from, so its key is public. It holds nothing now.', todo: 'Don\'t reuse it. Treat it as retired.' };
+  return { ...base, c: 'safe', s: '✓', v: 'Key hidden', why: 'This address has only received, never sent, so its public key is still hidden.', todo: 'Good for holding. When you do spend from it, send any leftover change to a new address.' };
+}
+
+let rows = [];
+function render() {
+  const tot = rows.reduce((a, r) => a + (r.j.bal || 0), 0);
+  const risk = rows.filter(r => r.j.c === 'risk').reduce((a, r) => a + r.j.bal, 0);
+  const safe = rows.filter(r => r.j.c === 'safe').reduce((a, r) => a + r.j.bal, 0);
+  $('tBtc').textContent = btc(tot); $('tRisk').textContent = btc(risk); $('tSafe').textContent = btc(safe);
+  $('tUsd').textContent = usd ? '$' + Math.round(risk / 1e8 * usd).toLocaleString() : '-';
+  const n = rows.length || 1, L = 578;
+  const cnt = (c) => rows.filter(r => r.j.c === c).length;
+  const fr = [cnt('safe') / n, cnt('warn') / n, cnt('risk') / n];
+  let off = 0;
+  [['arcSafe', fr[0]], ['arcWarn', fr[1]], ['arcRisk', fr[2]]].forEach(([id, f]) => { const el = $(id); el.setAttribute('stroke-dasharray', (f * L) + ' ' + L); el.setAttribute('stroke-dashoffset', -off); off += f * L; });
+  const nr = cnt('risk');
+  $('sealTxt').textContent = rows.length ? (nr ? nr : '✓') : '?';
+  $('sealTxt').setAttribute('fill', rows.length ? (nr ? 'var(--risk)' : 'var(--safe)') : 'var(--ink)');
+  $('sealTitle').textContent = !rows.length ? 'Waiting for addresses' : nr ? nr + ' address' + (nr > 1 ? 'es need' : ' needs') + ' attention' : 'No coins with a showing key';
+  $('sealSub').textContent = !rows.length ? 'Results show up here as each address is checked.' : nr ? 'Coins are sitting where the public key is already visible. See the red cards below.' : 'Every address holding coins keeps its key hidden. Keep not reusing addresses.';
+  $('results').hidden = !rows.length;
+  $('list').innerHTML = rows.map(r => '<div class="rep" style="--c:' + C[r.j.c] + '"><div class="stamp">' + esc(r.j.s) + '</div><div><div class="addr">' + esc(r.a) + '</div><div class="verdict">' + esc(r.j.v) + '</div><div><span class="pill">' + esc(r.t) + '</span>' + (r.j.funded !== undefined ? '<span class="pill">' + r.j.funded + ' received</span><span class="pill">' + r.j.spent + ' spent</span>' : '') + '</div><div class="why">' + esc(r.j.why) + '</div><div class="todo"><b>What to do:</b> ' + esc(r.j.todo) + '</div></div><div class="meta"><b>' + btc(r.j.bal || 0) + '</b><span>BTC</span>' + (usd && r.j.bal ? '<span>$' + Math.round(r.j.bal / 1e8 * usd).toLocaleString() + '</span>' : '') + '</div></div>').join('');
+}
+
+async function run() {
+  const text = $('addrs').value;
+  const warn = danger(text), xp = xpubNote(text);
+  $('alarm').style.display = warn || xp ? 'block' : 'none';
+  if (warn) { $('alarm').innerHTML = '<b>Stop.</b> ' + warn + ' Nothing was sent anywhere. Delete it from this box now. If you have ever typed it into a website, move your coins to a new wallet.'; return; }
+  if (xp) $('alarm').innerHTML = esc(xp);
+  const parts = [...new Set(text.split(/[\s,;]+/).filter(Boolean))].slice(0, 50);
+  rows = [];
+  const bad = [];
+  for (const p of parts) { const t = typeOf(p); if (t) rows.push({ a: t.a, t: t.t, k: t.k, j: { c: 'quiet', s: '…', v: 'Checking…', why: '', todo: '', bal: 0 } }); else if (!/^[xyz]pub/.test(p)) bad.push(p); }
+  if (bad.length) { $('alarm').style.display = 'block'; $('alarm').innerHTML = (xp ? esc(xp) + '<br>' : '') + 'Skipped ' + bad.length + ' entr' + (bad.length > 1 ? 'ies' : 'y') + ' that are not Bitcoin mainnet addresses: ' + bad.slice(0, 3).map(b => '<code>' + esc(b.slice(0, 20)) + '</code>').join(', ') + (bad.length > 3 ? '…' : ''); }
+  render();
+  const off = $('offline').checked;
+  if (!off) await price();
+  $('go').disabled = true; $('go').textContent = 'Checking…';
+  for (const r of rows) {
+    if (off) { r.j = judge(r, null); render(); continue; }
+    const d = await lookup(r.a);
+    if (d && d.bad) r.j = { c: 'quiet', s: '?', v: 'Not a valid address', why: 'The explorer did not recognize this address. Check for a typo.', todo: 'Copy it again from your wallet.', bal: 0 };
+    else if (!d) { r.j = judge(r, null); r.j.v = 'Lookup failed, type checked only'; }
+    else r.j = judge(r, d);
+    render();
+    await new Promise(res => setTimeout(res, 250));
+  }
+  $('go').disabled = false; $('go').textContent = 'Check addresses';
+}
+
+$('go').onclick = run;
+$('clear').onclick = () => { $('addrs').value = ''; rows = []; $('alarm').style.display = 'none'; render(); };
+$('sample').onclick = () => { $('addrs').value = '1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2\n3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy\nbc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq\nbc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297'; run(); };
+$('copy').onclick = async () => {
+  const txt = 'Kiaʻi Quantum Check report\n' + rows.map(r => r.a + '  |  ' + r.t + '  |  ' + r.j.v + '  |  ' + btc(r.j.bal || 0) + ' BTC\n   What to do: ' + r.j.todo).join('\n');
+  try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Copy not allowed here'; }
+  setTimeout(() => { $('copy').textContent = 'Copy report'; }, 2000);
+};
+$('addrs').addEventListener('input', () => { const w = danger($('addrs').value); $('alarm').style.display = w ? 'block' : 'none'; if (w) $('alarm').innerHTML = '<b>Stop.</b> ' + w + ' Nothing was sent anywhere. Delete it from this box now.'; });
+render();
+}
+</script>
+</body>
+</html>

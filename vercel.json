@@ -24,6 +24,10 @@
     {
       "source": "/privacy-checkup",
       "destination": "/privacy-checkup.html"
+    },
+    {
+      "source": "/quantum-check",
+      "destination": "/quantum-check.html"
     }
   ]
 }
