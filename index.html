@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=29">
+<link rel="stylesheet" href="css/site.css?v=31">
 <script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
 </head>
 <body>
@@ -153,6 +153,13 @@
  <div class="newsgrid" id="newsHome"><p class="mut">Loading headlines…</p></div>
 </div></section>
 
+<section class="band t-night"><div class="wrap split" style="align-items:center">
+ <div class="rv"><span class="kicker">Free newsletter · Every Friday</span><h2>The Weekly <span style="color:var(--ember)">Block</span></h2>
+  <p class="lead" style="margin-top:14px">The week in crypto in about three minutes: prices, market mood, what the big whales are doing, the hacks and scams to avoid, the headlines worth knowing and one lesson. Plain English, no hype.</p>
+  <div class="btns"><a class="btn pri" href="weekly.html">Sign up free</a><a class="btn ghost" href="/issues">Read past issues</a></div></div>
+ <div class="rv"><div class="pillars" style="grid-template-columns:1fr 1fr;margin-top:0"><div class="pill"><h3>Scoreboard</h3><p>Bitcoin, Ethereum, XRP, Solana and more, week and month.</p></div><div class="pill"><h3>Whale watch</h3><p>What the biggest wallets are buying, selling and moving.</p></div><div class="pill"><h3>Security</h3><p>The week's hacks and scams, plus a safety tip.</p></div><div class="pill"><h3>One lesson</h3><p>Something new to learn every Friday.</p></div></div></div>
+</div></section>
+
 <section class="band" id="about"><div class="wrap">
  <span class="kicker">About</span><h2 class="rv">Built to be trusted.</h2>
  <div class="pillars rv" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -175,8 +182,8 @@
 </div></section>
 
 </main>
-<script src="js/data.js?v=29"></script>
-<script src="js/site.js?v=29"></script>
+<script src="js/data.js?v=31"></script>
+<script src="js/site.js?v=31"></script>
 <script>{
 const {$,$$}=CK;
 $('#exHome').innerHTML=EX.map(p=>CK.platformCard(p,false)).join('');

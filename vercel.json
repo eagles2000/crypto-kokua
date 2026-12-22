@@ -28,6 +28,45 @@
     {
       "source": "/quantum-check",
       "destination": "/quantum-check.html"
+    },
+    {
+      "source": "/weekly",
+      "destination": "/weekly.html"
+    },
+    {
+      "source": "/weekly-draft",
+      "destination": "/weekly-draft.html"
+    },
+    {
+      "source": "/issues",
+      "destination": "/api/block-issues?html=1"
+    },
+    {
+      "source": "/issues/:slug",
+      "destination": "/api/block-issues?slug=:slug"
+    }
+  ],
+  "functions": {
+    "api/block-weekly.js": {
+      "maxDuration": 40
+    },
+    "api/block-cron.js": {
+      "maxDuration": 60
+    },
+    "api/block-send.js": {
+      "maxDuration": 60
+    },
+    "api/block-subscribe.js": {
+      "maxDuration": 10
+    },
+    "api/block-issues.js": {
+      "maxDuration": 15
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/block-cron",
+      "schedule": "0 18 * * 5"
     }
   ]
 }

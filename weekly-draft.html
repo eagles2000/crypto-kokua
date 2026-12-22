@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weekly Block editor · Crypto Kōkua</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=31">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
+<style>.ta{display:block;width:100%;margin-top:6px;font:inherit;font-size:15px;line-height:1.5;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:inherit}.ta.mono{font-family:ui-monospace,Consolas,monospace;font-size:13.5px}</style>
+</head>
+<body>
+<main id="main">
+<section class="hero t-night"><div class="wrap">
+ <span class="kicker">Editor · not in the menu</span><h1>The Weekly Block</h1>
+ <p class="lead" style="margin-top:16px">The Weekly Block sends itself every Friday morning, Hawaiʻi time. You don't have to do anything. If you want, paste your own note or analysis below before Friday and it replaces the automatic summary for that week.</p>
+</div></section>
+
+<section class="band t-sand"><div class="wrap" style="max-width:860px">
+ <form class="widget" id="kForm">
+  <label class="f">Editor password<input id="kKey" type="password" autocomplete="current-password"></label>
+  <button class="btn" type="submit">Connect</button>
+  <p class="small" id="kStat" style="margin-top:12px" role="status"></p>
+ </form>
+
+ <div class="widget" style="margin-top:22px">
+  <h2>Your note for this Friday</h2>
+  <p class="small mut">Optional. A few sentences or a short analysis of the week. Leave it empty to use the automatic summary. A saved note is used once, then cleared.</p>
+  <textarea id="kNote" class="ta" rows="9" placeholder="Aloha friends, ..."></textarea>
+  <div class="btns"><button class="btn" id="kSave" type="button">Save my note</button><button class="btn ghost" id="kClear" type="button">Clear my note</button></div>
+  <p class="small" id="kNoteMsg" role="status"></p>
+ </div>
+
+ <div class="widget" style="margin-top:22px">
+  <h2>This week's issue</h2>
+  <p class="small mut" id="kSrc">Loading this week's numbers and headlines…</p>
+  <label class="f">Subject<input id="kSubj"></label>
+  <label class="f">Issue text (you can edit it before a manual send)<textarea id="kBody" class="ta mono" rows="26"></textarea></label>
+  <div class="btns">
+   <button class="btn ghost" id="kReload" type="button">Rebuild from live data</button>
+   <button class="btn ghost" id="kTest" type="button">Send me a test</button>
+   <button class="btn" id="kAll" type="button">Send to all subscribers now</button>
+  </div>
+  <p class="small" id="kSendMsg" role="status"></p>
+  <p class="small mut">Sending by hand is only for special weeks. The automatic Friday send skips itself if an issue already went out in the last 20 hours, so you never double-send.</p>
+ </div>
+</div></section>
+</main>
+<script src="js/data.js?v=31"></script>
+<script src="js/site.js?v=31"></script>
+<script>{
+const $=s=>document.querySelector(s);
+let KEY='';try{KEY=sessionStorage.getItem('ckb-key')||''}catch(e){}
+if(KEY)$('#kKey').value=KEY;
+const when=iso=>iso?new Date(iso).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'Pacific/Honolulu'})+' HST':'never';
+const post=async(data)=>{const r=await fetch('/api/block-send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:KEY,...data})});const j=await r.json().catch(()=>({}));if(!r.ok&&r.status!==207)throw new Error(j.error||('Error '+r.status));return j};
+async function status(){
+ if(!KEY){$('#kStat').textContent='Enter your editor password to see subscribers and send.';return}
+ try{const r=await fetch('/api/block-send?key='+encodeURIComponent(KEY));const j=await r.json();if(!r.ok)throw new Error(j.error);
+  $('#kStat').innerHTML=`<b>${j.count}</b> subscriber${j.count===1?'':'s'} · last issue sent: ${when(j.lastSent)} · email sending: ${j.mail?'on':'<b>off</b> (add RESEND_API_KEY)'} · automatic Friday send: ${j.auto?'on':'<b>off</b> (add CRON_SECRET)'}`;
+  if(j.note&&!$('#kNote').value)$('#kNote').value=j.note;
+ }catch(e){$('#kStat').textContent=e.message}
+}
+async function draft(){
+ $('#kSrc').textContent='Loading this week\'s numbers and headlines…';
+ try{const r=await fetch('/api/block-weekly?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.detail||j.error);
+  $('#kBody').value=j.draft;
+  $('#kSubj').value='The Weekly Block: '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'Pacific/Honolulu'});
+  const s=j.sources||{},n=s.news||{};
+  $('#kSrc').textContent=`Built ${when(j.updated)}. Note: ${j.noteSource==='saved'?'your saved note':'automatic summary'}. Prices: ${s.coins||0} of 10 coins · market totals ${s.global?'yes':'no'} · Fear and Greed ${s.fearGreed?'yes':'no'} · stablecoins ${s.stablecoins?'yes':'no'} · hacks ${s.hacks?'yes':'no'} · headlines: whales ${n.whales||0}, security ${n.security||0}, ETFs ${n.etfs||0}, rules ${n.policy||0}, markets ${n.markets||0}, big moves ${n.companies||0}.`;
+ }catch(e){$('#kSrc').textContent='Could not build the draft right now: '+e.message}
+}
+$('#kForm').addEventListener('submit',e=>{e.preventDefault();KEY=$('#kKey').value.trim();try{sessionStorage.setItem('ckb-key',KEY)}catch(e){}status()});
+$('#kSave').onclick=async()=>{try{const j=await post({mode:'note',note:$('#kNote').value});$('#kNoteMsg').textContent=j.note?'Saved. It will be used in Friday\'s issue.':'Cleared. The automatic summary will be used.';draft()}catch(e){$('#kNoteMsg').textContent=e.message}};
+$('#kClear').onclick=async()=>{$('#kNote').value='';try{await post({mode:'note',note:''});$('#kNoteMsg').textContent='Cleared. The automatic summary will be used.';draft()}catch(e){$('#kNoteMsg').textContent=e.message}};
+$('#kReload').onclick=draft;
+$('#kTest').onclick=async()=>{$('#kSendMsg').textContent='Sending a test…';try{const j=await post({mode:'test',subject:$('#kSubj').value,body:$('#kBody').value});$('#kSendMsg').textContent='Test sent to '+j.to+'.'}catch(e){$('#kSendMsg').textContent=e.message}};
+$('#kAll').onclick=async()=>{if(!confirm('Send this issue to every subscriber now?'))return;$('#kSendMsg').textContent='Sending…';try{const j=await post({mode:'all',subject:$('#kSubj').value,body:$('#kBody').value});$('#kSendMsg').textContent=`Sent to ${j.sent} of ${j.total}.`+(j.archived?' Published at /issues/'+j.archived+'.':'')+(j.error?' Stopped early: '+j.error:'');status()}catch(e){$('#kSendMsg').textContent=e.message}};
+status();draft();
+}</script>
+</body>
+</html>

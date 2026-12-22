@@ -22,7 +22,7 @@ const NAV=[
    {h:'Compare',links:[['Debit and credit cards','platforms.html#cards','','Rewards, fees, requirements'],['Exchange comparison','platforms.html#compare','','Side by side']]}]},
  {label:'Markets',cols:[
    {h:'Live prices',links:[['Crypto','markets.html#crypto','','Bitcoin, Ethereum, XRP and more'],['Stocks and indexes','markets.html#stocks','','S&P 500, Nasdaq, NVIDIA'],['Precious metals','markets.html#metals','','Gold, silver, platinum']]},
-   {h:'News',links:[['Crypto news','news.html','','Headlines from The Block, CoinDesk and more']]}]},
+   {h:'News',links:[['Crypto news','news.html','','Headlines from The Block, CoinDesk and more'],['The Weekly Block','weekly.html','','Free crypto newsletter every Friday'],['Past issues','/issues','','Read The Weekly Block archive']]}]},
  {label:'Tools',cols:[
    {h:'Calculators',links:[['Sell, borrow or Roth','tools.html','','Compare your options'],['Dollar-cost averaging','tools.html#dca','','See what steady buying did']]},
    {h:'Research sites',links:[['DeFi Llama lesson','learn.html#defillama','defillama','TVL, yields, hacks, unlocks'],['Open DeFi Llama','https://defillama.com','','Free DeFi data site'],['Free research tools','tools.html#research','','CoinGecko, CMC, DeFi Llama']]},

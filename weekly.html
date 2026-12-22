@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weekly Block: free weekly crypto newsletter · Crypto Kōkua</title>
+<meta name="description" content="The Weekly Block is a free crypto newsletter every Friday: prices, market mood, whale watch, hacks and scams, the headlines worth knowing, and one lesson, in plain English.">
+<link rel="canonical" href="https://www.cryptokokua.com/weekly.html">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=31">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
+</head>
+<body>
+<main id="main">
+<section class="hero t-night"><div class="wrap">
+ <span class="kicker">Free newsletter · Every Friday</span><h1>The Weekly <span style="color:var(--ember)">Block</span></h1>
+ <p class="lead" style="margin-top:16px">The week in crypto in about three minutes, in plain English. What moved, what the big whales are doing, the hacks and scams to watch out for, and one thing worth learning. No hype, no coin tips.</p>
+ <form class="widget" id="bForm" style="max-width:560px;margin-top:24px" novalidate>
+  <label class="f">Your email<input id="bEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+  <input type="text" id="bWeb" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <button class="btn" type="submit" id="bBtn">Sign up free</button>
+  <p class="small mut" id="bMsg" style="margin-top:12px" role="status">Free. One email a week. Unsubscribe any time with one click.</p>
+ </form>
+</div></section>
+
+<section class="band t-sand"><div class="wrap">
+ <div class="sech"><h2>What's inside each Friday</h2></div>
+ <div class="pgrid three" style="margin-top:18px">
+  <article class="pc"><div><h3>The scoreboard</h3><div class="kind">Prices and weekly moves</div></div><p>Bitcoin, Ethereum, XRP, Solana and other major coins: where they ended the week and how far they moved over the week and month.</p></article>
+  <article class="pc"><div><h3>Market mood</h3><div class="kind">Fear, greed and dominance</div></div><p>The Fear and Greed Index, Bitcoin's share of the market and how many stablecoin dollars are sitting on the sidelines, with what each one means.</p></article>
+  <article class="pc"><div><h3>Whale watch</h3><div class="kind">What the big wallets are doing</div></div><p>The week's biggest whale moves and buying or selling stories, plus how to follow big wallets yourself with free tools.</p></article>
+  <article class="pc"><div><h3>Security and scams</h3><div class="kind">Stay safe</div></div><p>The week's hacks and exploits, the scams going around, and one simple safety tip you can use right away.</p></article>
+  <article class="pc"><div><h3>Headlines and analysis</h3><div class="kind">Only what matters</div></div><p>Crypto ETFs, rules and regulation, and the market stories worth knowing, with a short plain-English take on the week.</p></article>
+  <article class="pc"><div><h3>One lesson</h3><div class="kind">Learn something new</div></div><p>A different Crypto Kōkua lesson every week, from wallets and taxes to borrowing and new technology.</p></article>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <div class="sech"><h2>Past issues</h2><a class="link" href="/issues">See all →</a></div>
+ <ul class="list" id="bIssues" style="margin-top:14px"><li class="mut">Loading…</li></ul>
+ <p class="small mut" style="margin-top:22px">The Weekly Block is education, not financial advice. Crypto is volatile and you can lose money. We never share or sell your email address.</p>
+</div></section>
+</main>
+<script src="js/data.js?v=31"></script>
+<script src="js/site.js?v=31"></script>
+<script>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nice=iso=>new Date(iso).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'Pacific/Honolulu'});
+fetch('/api/block-issues').then(r=>r.json()).then(d=>{
+ $('#bIssues').innerHTML=d.issues&&d.issues.length?d.issues.slice(0,6).map(i=>`<li><a href="/issues/${i.slug}"><b>${esc(i.subject)}</b></a> <span class="mut small">${nice(i.sent)}</span></li>`).join(''):'<li class="mut">The first issue goes out this Friday. Sign up above to get it.</li>';
+}).catch(()=>{$('#bIssues').innerHTML='<li class="mut">The first issue goes out this Friday. Sign up above to get it.</li>'});
+$('#bForm').addEventListener('submit',async e=>{
+ e.preventDefault();const msg=$('#bMsg'),btn=$('#bBtn'),email=$('#bEmail').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){msg.textContent='Please enter a valid email address.';return}
+ btn.disabled=true;msg.textContent='Signing you up…';
+ try{
+  const r=await fetch('/api/block-subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,website:$('#bWeb').value})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok){msg.innerHTML=j.already?'<b>You are already on the list.</b> Watch for it Friday.':'<b>You are in!</b> Check your inbox for a welcome email. The next issue arrives Friday.';$('#bEmail').value=''}
+  else if(j.error==='not_open'){msg.innerHTML='Signups open very soon. Email <a href="mailto:shakasoftware1@gmail.com?subject=The%20Weekly%20Block">shakasoftware1@gmail.com</a> and we will add you.'}
+  else msg.textContent=j.error||'Something went wrong. Please try again.';
+ }catch(err){msg.textContent='Something went wrong. Please try again in a minute.'}
+ btn.disabled=false;
+});
+}</script>
+</body>
+</html>
