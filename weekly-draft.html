@@ -23,6 +23,7 @@
 <section class="band t-sand"><div class="wrap" style="max-width:860px">
  <form class="widget" id="kForm">
   <label class="f">Editor password<input id="kKey" type="password" autocomplete="current-password"></label>
+  <label class="small" style="display:inline-flex;gap:8px;align-items:center;margin:-6px 0 12px"><input type="checkbox" id="kShow"> Show password</label><br>
   <button class="btn" type="submit">Connect</button>
   <p class="small" id="kStat" style="margin-top:12px" role="status"></p>
  </form>
@@ -78,6 +79,7 @@ $('#kForm').addEventListener('submit',e=>{e.preventDefault();KEY=$('#kKey').valu
 $('#kSave').onclick=async()=>{try{const j=await post({mode:'note',note:$('#kNote').value});$('#kNoteMsg').textContent=j.note?'Saved. It will be used in Friday\'s issue.':'Cleared. The automatic summary will be used.';draft()}catch(e){$('#kNoteMsg').textContent=e.message}};
 $('#kClear').onclick=async()=>{$('#kNote').value='';try{await post({mode:'note',note:''});$('#kNoteMsg').textContent='Cleared. The automatic summary will be used.';draft()}catch(e){$('#kNoteMsg').textContent=e.message}};
 $('#kReload').onclick=draft;
+$('#kShow').onchange=e=>{$('#kKey').type=e.target.checked?'text':'password'};
 $('#kTest').onclick=async()=>{$('#kSendMsg').textContent='Sending a test…';try{const j=await post({mode:'test',subject:$('#kSubj').value,body:$('#kBody').value});$('#kSendMsg').textContent='Test sent to '+j.to+'.'}catch(e){$('#kSendMsg').textContent=e.message}};
 $('#kAll').onclick=async()=>{if(!confirm('Send this issue to every subscriber now?'))return;$('#kSendMsg').textContent='Sending…';try{const j=await post({mode:'all',subject:$('#kSubj').value,body:$('#kBody').value});$('#kSendMsg').textContent=`Sent to ${j.sent} of ${j.total}.`+(j.archived?' Published at /issues/'+j.archived+'.':'')+(j.error?' Stopped early: '+j.error:'');status()}catch(e){$('#kSendMsg').textContent=e.message}};
 status();draft();

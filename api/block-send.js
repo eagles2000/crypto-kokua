@@ -6,9 +6,9 @@ const { listOpen, mailOpen, redis, emailFor, sendBatch, saveIssue, getNote, setN
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
 module.exports = async (req, res) => {
-  const admin = process.env.ADMIN_KEY;
+  const admin = (process.env.ADMIN_KEY || '').trim();
   const body = readBody(req);
-  const key = req.method === 'GET' ? (req.query || {}).key : body.key;
+  const key = String((req.method === 'GET' ? (req.query || {}).key : body.key) || '').trim();
   if (!admin) return send(res, 503, { error: 'Set ADMIN_KEY in Vercel first.' });
   if (!key || !same(key, admin)) return send(res, 401, { error: 'Wrong editor password.' });
   if (!listOpen()) return send(res, 503, { error: 'The subscriber list is not connected yet (KV settings in Vercel).' });
