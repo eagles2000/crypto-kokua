@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Pulse · Crypto Kōkua</title>
+<meta name="description" content="What crypto is talking about: the hottest and busiest narratives, the most-mentioned coins, Hyperliquid perps, Polymarket crypto bets, and paid hype on DEX Screener, with every source linked.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=31">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
+<style>
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.tbl table{min-width:560px}
+.tbl td a{font-weight:700}
+.chart{width:100%;display:block}
+.chart text{font:600 12px 'Plus Jakarta Sans',system-ui,sans-serif;fill:var(--mut)}
+.chart .lb{fill:var(--ink)}
+.addr{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.ago{color:var(--mut);font-size:13px;font-weight:600}
+.sec-intro{max-width:760px;margin-top:8px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.jump a{border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;color:inherit;text-decoration:none}
+.jump a:hover{border-color:var(--ember)}
+.coins{color:var(--mut);font-size:12.5px;font-weight:700}
+section[id]{scroll-margin-top:80px}
+</style>
+</head>
+<body>
+<main id="main">
+<section class="hero t-night"><div class="wrap">
+ <span class="kicker">Crypto Pulse</span><h1>What crypto is talking about.</h1>
+ <p class="lead" style="margin-top:16px">The crypto stories moving the most money today, the coins in the most headlines, what futures traders are paying, what people are betting on, and which coins are paying for attention. Every number links to where it came from, so you can check it yourself.</p>
+ <div class="jump"><a href="#analytics">Analytics</a><a href="#narratives">Narratives</a><a href="#buzz">Buzz</a><a href="#perps">Perps</a><a href="#bets">Where people bet</a><a href="#hype">Paid hype</a><a href="#news">Headlines</a></div>
+ <p class="small mut" id="upd" style="margin-top:18px">Loading live data…</p>
+</div></section>
+
+<section class="band t-night" id="analytics" style="padding-top:0"><div class="wrap">
+ <h2>Analytics</h2><p class="mut sec-intro">The whole market at a glance. These are readings, not signals.</p>
+ <div class="pg" id="tiles"><div class="st"><span>Loading…</span><b>…</b></div></div>
+ <div class="two" style="margin-top:28px">
+  <div><h3 style="font-size:18px">Hottest narratives, 24-hour change</h3><svg class="chart" id="chNarr" role="img" aria-label="Bar chart of the 24-hour change of the hottest crypto narratives"></svg></div>
+  <div><h3 style="font-size:18px">Funding on the biggest perps (per year)</h3><svg class="chart" id="chFund" role="img" aria-label="Bar chart of funding rates on the largest Hyperliquid perpetual futures markets"></svg></div>
+ </div>
+</div></section>
+
+<section class="band t-sand" id="narratives"><div class="wrap">
+ <h2>Narratives</h2><p class="mut sec-intro">A narrative is a group of coins that share a story, like AI, real-world assets or meme coins. Money tends to move into and out of a whole story at once. Hottest shows the biggest 24-hour gains; busiest shows the most trading. Tap a name to see every coin in it on CoinGecko.</p>
+ <div class="two">
+  <div><h3 style="font-size:18px;margin-top:22px">Hottest crypto narratives</h3><div class="tbl"><table id="tHot"><thead><tr><th>Narrative</th><th class="n">24h</th><th class="n">Market cap</th><th class="n">24h volume</th></tr></thead><tbody><tr><td colspan="4" class="mut">Loading…</td></tr></tbody></table></div></div>
+  <div><h3 style="font-size:18px;margin-top:22px">Busiest crypto narratives</h3><div class="tbl"><table id="tBusy"><thead><tr><th>Narrative</th><th class="n">24h volume</th><th class="n">Market cap</th><th class="n">24h</th></tr></thead><tbody><tr><td colspan="4" class="mut">Loading…</td></tr></tbody></table></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="buzz"><div class="wrap">
+ <h2>Crypto buzz</h2><p class="mut sec-intro">The coins named in the most headlines over the past day, across The Block, CoinDesk, Decrypt and Cointelegraph, plus what people are searching for most on CoinGecko.</p>
+ <div class="two">
+  <div><h3 style="font-size:18px;margin-top:22px">Most mentioned in the news</h3><div class="tbl"><table id="tBuzz"><thead><tr><th>Coin</th><th class="n">Headlines</th><th class="n">Price</th><th class="n">24h</th><th class="n">7d</th></tr></thead><tbody><tr><td colspan="5" class="mut">Loading…</td></tr></tbody></table></div></div>
+  <div><h3 style="font-size:18px;margin-top:22px">Trending searches</h3><div class="tbl"><table id="tTrend"><thead><tr><th>#</th><th>Coin</th><th class="n">Rank</th><th class="n">24h</th></tr></thead><tbody><tr><td colspan="4" class="mut">Loading…</td></tr></tbody></table></div></div>
+ </div>
+ <div id="buzzHeads"></div>
+</div></section>
+
+<section class="band t-night" id="perps"><div class="wrap">
+ <h2>Hyperliquid perps</h2><p class="mut sec-intro">Perpetual futures ("perps") let traders bet on a coin's price with borrowed money. Open interest is how much money is in open bets. Funding is the fee one side pays the other to keep bets open: positive means buyers pay, so more people are betting up. Very high funding can mean a crowded trade.</p>
+ <div class="tbl"><table id="tPerps"><thead><tr><th>Market</th><th class="n">Price</th><th class="n">24h</th><th class="n">Open interest</th><th class="n">24h volume</th><th class="n">Funding per year</th><th class="n">Max leverage</th></tr></thead><tbody><tr><td colspan="7" class="mut">Loading…</td></tr></tbody></table></div>
+ <div class="two">
+  <div><h3 style="font-size:18px;margin-top:18px">Crowded longs (buyers paying the most)</h3><div class="tbl"><table id="tLong"><tbody><tr><td class="mut">Loading…</td></tr></tbody></table></div></div>
+  <div><h3 style="font-size:18px;margin-top:18px">Crowded shorts (sellers paying the most)</h3><div class="tbl"><table id="tShort"><tbody><tr><td class="mut">Loading…</td></tr></tbody></table></div></div>
+ </div>
+ <div class="box warn"><b class="l">Leverage warning</b>Most people who trade with leverage lose money. A 10x bet is wiped out by a 10% move the wrong way. This section is here so you understand the market, not as a reason to trade perps.</div>
+</div></section>
+
+<section class="band t-gold" id="bets"><div class="wrap">
+ <h2>Where people bet</h2><p class="mut sec-intro">The most-traded open crypto questions on Polymarket. Each price is the crowd's odds, from 0% to 100%. Crowds can be wrong, and Polymarket is not available everywhere. Learn how these markets work in our <a href="learn.html#prediction-markets">prediction markets lesson</a>.</p>
+ <div class="tbl"><table id="tBets"><thead><tr><th>Question</th><th>Crowd's top pick</th><th class="n">Odds</th><th class="n">Traded today</th></tr></thead><tbody><tr><td colspan="4" class="mut">Loading…</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" id="hype"><div class="wrap">
+ <h2>Paid hype</h2>
+ <div class="box warn" style="max-width:860px"><b class="l">What is a "boost"?</b>DEX Screener is a popular site for tracking brand-new tokens. A token's team can pay DEX Screener for "boosts," which give the token a lightning badge and push it up the trending list. The number below is how many boosts are active. More boosts means more money spent on attention. Paid attention is not the same as real interest, and many brand-new boosted tokens are pumped by their creators and then dumped.</div>
+ <div class="tbl"><table id="tHype"><thead><tr><th>Token</th><th>Chain</th><th class="n">Boosts</th><th class="n">Age</th><th class="n">Pool size</th><th class="n">24h</th><th></th></tr></thead><tbody><tr><td colspan="7" class="mut">Loading…</td></tr></tbody></table></div>
+ <h3 style="font-size:18px;margin-top:26px">How to spot paid hype</h3>
+ <ul class="mut" style="max-width:860px;line-height:1.7">
+  <li><b>It is brand new.</b> A token that is hours or days old has no track record.</li>
+  <li><b>The pool is small.</b> "Pool size" is the money available to trade against. A small pool means a few sellers can crash the price.</li>
+  <li><b>The attention was bought.</b> Boosts, paid influencer posts and "trending" badges can all be purchased.</li>
+  <li><b>Check before you touch it.</b> Look up the address on <a href="https://rugcheck.xyz" target="_blank" rel="noopener">RugCheck</a> (Solana) or the chain's explorer, and never connect your main wallet to a site you found through hype.</li>
+ </ul>
+</div></section>
+
+<section class="band t-sand" id="news"><div class="wrap">
+ <div class="sech"><h2>Crypto headlines</h2><div class="filters" id="nF"></div></div>
+ <div class="newsgrid newslist" id="nList" style="margin-top:18px"><p class="mut">Loading headlines…</p></div>
+</div></section>
+
+<section class="band t-night"><div class="wrap">
+ <h2 style="font-size:22px">Sources</h2>
+ <div class="small mut" id="src" style="margin-top:10px">Loading…</div>
+ <p class="small mut" style="margin-top:14px">Narratives, prices and trending searches: <a href="https://www.coingecko.com" target="_blank" rel="noopener">Data by CoinGecko</a>. Perps: <a href="https://app.hyperliquid.xyz" target="_blank" rel="noopener">Hyperliquid</a> public market data. Boosts: <a href="https://dexscreener.com" target="_blank" rel="noopener">DEX Screener</a>. Bets: <a href="https://polymarket.com" target="_blank" rel="noopener">Polymarket</a>. Headlines belong to their publishers. Refreshed about every 20 minutes.</p>
+ <p class="small mut">Crypto Pulse is for education only. It is not financial advice and nothing here is a recommendation to buy, sell or trade anything. Crypto is volatile and you can lose money.</p>
+</div></section>
+</main>
+<script src="js/data.js?v=31"></script>
+<script src="js/site.js?v=31"></script>
+<script>{
+const {$,$$}=CK;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fin=x=>x!=null&&isFinite(x);
+const big=x=>!fin(x)?'n/a':x>=1e12?'$'+(x/1e12).toFixed(2)+'T':x>=9.995e8?'$'+(x/1e9).toFixed(1)+'B':x>=9.995e5?'$'+(x/1e6).toFixed(1)+'M':x>=1e3?'$'+Math.round(x/1e3)+'K':'$'+Math.round(x);
+const pct=(x,d=1)=>!fin(x)?'<span class="mut">n/a</span>':`<span class="${x>=0?'up':'down'}">${x>=0?'+':''}${x.toFixed(d)}%</span>`;
+const px=x=>!fin(x)?'n/a':'$'+(x>=1000?Math.round(x).toLocaleString('en-US'):x>=1?x.toFixed(2):x>=0.01?x.toFixed(4):x.toPrecision(3));
+const age=t=>{if(!t)return'n/a';const h=(Date.now()-t)/36e5;return h<48?Math.max(1,Math.round(h))+' hr':Math.round(h/24)+' days'};
+const short=a=>a.length>12?a.slice(0,5)+'…'+a.slice(-4):a;
+const rows=(id,html,cols,empty)=>{$('#'+id+' tbody').innerHTML=html||`<tr><td colspan="${cols}" class="mut">${empty||'Unavailable right now. Try again in a few minutes.'}</td></tr>`};
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+function bars(svg,items,fmt){ // horizontal bars, centered on zero
+ const W=Math.max(300,svg.clientWidth||520),rowH=26,H=items.length*rowH+8,lab=Math.min(190,W*0.42),mid=lab+(W-lab)/2,half=(W-lab)/2-58;
+ const max=Math.max(...items.map(i=>Math.abs(i.v)),0.0001);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+ svg.innerHTML=items.length?`<line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="currentColor" stroke-opacity=".25"/>`+items.map((it,k)=>{const y=k*rowH+4,w=Math.abs(it.v)/max*half,x=it.v>=0?mid:mid-w,col=it.v>=0?'var(--up)':'var(--down)';const name=it.n.length>26?it.n.slice(0,25)+'…':it.n;return `<text class="lb" x="0" y="${y+15}">${esc(name)}</text><rect x="${x}" y="${y+3}" width="${Math.max(1,w)}" height="16" rx="4" fill="${col}"/><text x="${it.v>=0?mid+w+6:mid-w-6}" y="${y+15}" text-anchor="${it.v>=0?'start':'end'}">${esc(fmt(it.v))}</text>`}).join(''):'<text x="0" y="16">No data right now.</text>';
+}
+let D=null,src='All';
+function draw(){
+ const d=D;$('#upd').textContent='Updated '+CK.ago(d.updated)+'. Refreshes about every 20 minutes.';
+ const n=d.narratives,s=d.perps,bs=d.boostStats;
+ const tile=(l,v,sm)=>`<div class="st"><span>${l}</span><b>${v}</b>${sm?`<small>${sm}</small>`:''}</div>`;
+ $('#tiles').innerHTML=[
+  n?tile('Narratives up vs down',`${n.up} up · ${n.down} down`,'Last 24 hours'):'',
+  s?tile('Perps open interest',big(s.oi),s.count+' Hyperliquid markets'):'',
+  s?tile('Perps traded today',big(s.vol),'24-hour volume'):'',
+  s&&s.btc?tile('Bitcoin funding',`${s.btc.fundYr>=0?'+':''}${s.btc.fundYr.toFixed(1)}%`,'Per year. Positive = buyers pay'):'',
+  s&&s.longsPay!=null?tile('Buyers paying',s.longsPay+'%','Of markets over $5M open'):'',
+  bs?tile('Paid boosts now',bs.count+' tokens',bs.withAge?bs.newer7d+' under a week old':'On DEX Screener'):''
+ ].join('')||'<p class="mut">Live readings are unavailable right now.</p>';
+ bars($('#chNarr'),n?n.hottest.slice(0,10).map(c=>({n:c.name,v:c.chg})):[],v=>(v>=0?'+':'')+v.toFixed(1)+'%');
+ bars($('#chFund'),s?s.topOi.slice(0,10).map(p=>({n:p.name,v:p.fundYr})):[],v=>(v>=0?'+':'')+v.toFixed(1)+'%');
+ const cat=c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>`;
+ rows('tHot',n&&n.hottest.map(c=>`<tr><td>${cat(c)}</td><td class="n">${pct(c.chg)}</td><td class="n">${big(c.mcap)}</td><td class="n">${big(c.vol)}</td></tr>`).join(''),4);
+ rows('tBusy',n&&n.busiest.map(c=>`<tr><td>${cat(c)}</td><td class="n">${big(c.vol)}</td><td class="n">${big(c.mcap)}</td><td class="n">${pct(c.chg)}</td></tr>`).join(''),4);
+ rows('tBuzz',d.buzz.map(c=>`<tr><td><a href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener">${esc(c.name)}</a> <span class="coins">${esc(c.sym)}</span></td><td class="n"><b>${c.mentions}</b></td><td class="n">${px(c.price)}</td><td class="n">${pct(c.d1)}</td><td class="n">${pct(c.d7)}</td></tr>`).join(''),5,'No coins stood out in the headlines yet today.');
+ rows('tTrend',d.trending.map(c=>`<tr><td>${c.rank}</td><td><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a> <span class="coins">${esc(c.sym)}</span></td><td class="n">${c.mcRank?'#'+c.mcRank:'n/a'}</td><td class="n">${pct(c.d1)}</td></tr>`).join(''),4);
+ const pr=p=>`<tr><td><a href="https://app.hyperliquid.xyz/trade/${encodeURIComponent(p.name)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td class="n">${px(p.px)}</td><td class="n">${pct(p.chg)}</td><td class="n">${big(p.oi)}</td><td class="n">${big(p.vol)}</td><td class="n">${pct(p.fundYr)}</td><td class="n">${p.lev}x</td></tr>`;
+ rows('tPerps',s&&s.topOi.map(pr).join(''),7);
+ const sm=p=>`<tr><td><b>${esc(p.name)}</b></td><td class="n">${pct(p.fundYr)} a year</td><td class="n">${big(p.oi)} open</td></tr>`;
+ rows('tLong',s&&s.crowdedLong.map(sm).join(''),3);rows('tShort',s&&s.crowdedShort.map(sm).join(''),3);
+ rows('tBets',d.bets.map(b=>`<tr><td><a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a></td><td>${esc(b.lead.name)}</td><td class="n"><b>${Math.round(b.lead.p*100)}%</b></td><td class="n">${big(b.vol24)}</td></tr>`).join(''),4);
+ rows('tHype',d.boosts.map(b=>`<tr><td>${b.name?`<b>${esc(b.name)}</b> <span class="coins">${esc(b.sym||'')}</span><br>`:''}<span class="addr" title="${esc(b.addr)}">${esc(short(b.addr))}</span></td><td>${esc(b.chain)}</td><td class="n"><b>${b.amount}</b></td><td class="n">${age(b.created)}</td><td class="n">${big(b.liq)}</td><td class="n">${pct(b.d1)}</td><td><a href="${esc(b.url)}" target="_blank" rel="noopener">DEX Screener ↗</a></td></tr>`).join(''),7);
+ $('#src').innerHTML=Object.entries(d.status).map(([k,v])=>`<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('');
+ news();
+}
+function news(){
+ const srcs=['All',...new Set(D.news.map(i=>i.src))];
+ $('#nF').innerHTML=srcs.map(s=>`<button data-s="${esc(s)}" aria-pressed="${s===src}">${esc(s)}</button>`).join('');
+ const items=D.news.filter(i=>src==='All'||i.src===src).slice(0,30);
+ $('#nList').innerHTML=items.length?items.map(i=>`<a class="news" href="${esc(i.url)}" target="_blank" rel="noopener"><span class="src">${esc(i.src)}<em>${CK.ago(i.t)}</em></span><b>${esc(i.title)}</b><span class="go">${i.coins.length?'Mentions '+i.coins.map(esc).join(', ')+' · ':''}Read at ${esc(i.src)} ↗</span></a>`).join(''):'<p class="mut">No headlines right now.</p>';
+}
+$('#nF').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;src=b.dataset.s;news()});
+async function load(){
+ try{const r=await fetch('/api/pulse');const j=await r.json();if(!r.ok)throw new Error(j.error||'HTTP '+r.status);D=j;draw()}
+ catch(e){$('#upd').textContent='Live data is unavailable for a moment. Please try again in a few minutes.';}
+}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(D)draw()},200)});
+load();setInterval(load,20*60000);
+}</script>
+</body>
+</html>

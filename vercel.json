@@ -22,6 +22,10 @@
   ],
   "rewrites": [
     {
+      "source": "/pulse",
+      "destination": "/pulse.html"
+    },
+    {
       "source": "/privacy-checkup",
       "destination": "/privacy-checkup.html"
     },
@@ -61,6 +65,9 @@
     },
     "api/block-issues.js": {
       "maxDuration": 15
+    },
+    "api/pulse.js": {
+      "maxDuration": 30
     }
   },
   "crons": [
