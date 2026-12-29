@@ -21,7 +21,7 @@ const NAV=[
    {h:'Sign-up guides',links:[['Set up 2FA (Google Authenticator)','learn.html#setup-2fa','setup-2fa'],['Kraken','learn.html#signup-kraken','signup-kraken'],['Coinbase','learn.html#signup-coinbase','signup-coinbase'],['Uphold','learn.html#signup-uphold','signup-uphold'],['Crypto.com','learn.html#signup-cryptocom','signup-cryptocom'],['Gemini','learn.html#signup-gemini','signup-gemini'],['Binance.US','learn.html#signup-binanceus','signup-binanceus'],['Robinhood','learn.html#signup-robinhood','signup-robinhood']]},
    {h:'Compare',links:[['Debit and credit cards','platforms.html#cards','','Rewards, fees, requirements'],['Exchange comparison','platforms.html#compare','','Side by side']]}]},
  {label:'Markets',cols:[
-   {h:'Live prices',links:[['Crypto','markets.html#crypto','','Bitcoin, Ethereum, XRP and more'],['Stocks and indexes','markets.html#stocks','','S&P 500, Nasdaq, NVIDIA'],['Precious metals','markets.html#metals','','Gold, silver, platinum']]},
+   {h:'Live prices',links:[['Crypto','markets.html#crypto','','Bitcoin, Ethereum, XRP and more'],['Stocks and indexes','markets.html#stocks','','S&P 500, Nasdaq, NVIDIA'],['Precious metals','markets.html#metals','','Gold, silver, platinum'],['Crypto Pulse','/pulse','','Narratives, perps, bets and paid hype']]},
    {h:'News',links:[['Crypto news','news.html','','Headlines from The Block, CoinDesk and more'],['The Weekly Block','weekly.html','','Free crypto newsletter every Friday'],['Past issues','/issues','','Read The Weekly Block archive']]}]},
  {label:'Tools',cols:[
    {h:'Calculators',links:[['Sell, borrow or Roth','tools.html','','Compare your options'],['Dollar-cost averaging','tools.html#dca','','See what steady buying did']]},
