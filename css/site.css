@@ -62,7 +62,9 @@ svg.i{width:20px;height:20px;flex:none}
 .mega{position:absolute;top:calc(100% - 6px);left:-20px;background:#fff;color:#121014;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.35);padding:22px;display:none;gap:26px;min-width:560px;border:1px solid #ece8f0}
 html[data-ck=dark] .mega{background:#17141b;color:#f3f0f5;border-color:#2a2532}
 .nav li.open .mega{display:flex}
-.mega .col{min-width:170px}
+/* panels stay on screen: js/site.js slides them left, and a tall one scrolls */
+.mega{width:max-content;max-width:calc(100vw - 40px);max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.mega .col{flex:1 1 auto;min-width:0}
 .mega h5{margin:0 0 8px;font-size:12.5px;color:#8a8392;font-weight:700}
 .mega a{display:block;padding:8px 10px;margin:0 -10px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
 .mega a span{display:block;font-weight:500;font-size:13px;color:#8a8392}

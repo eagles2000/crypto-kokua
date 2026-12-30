@@ -51,11 +51,14 @@ const ticker=document.createElement('div');ticker.className='ticker';ticker.setA
 const mnav=document.createElement('nav');mnav.className='mnav';mnav.setAttribute('aria-label','Mobile menu');
 mnav.innerHTML=NAV.map(n=>n.href?`<a class="mtop" href="${n.href}">${n.label}</a>`:`<details><summary>${n.label}</summary>${n.cols.map(c=>`<h5>${c.h}</h5>${c.links.map(linkHTML).join('')}`).join('')}</details>`).join('');
 document.body.prepend(hdr,ticker,mnav);
+const fitMenu=li=>{const m=$('.mega',li);m.style.left='';const r=m.getBoundingClientRect(),w=document.documentElement.clientWidth,over=r.right-(w-12);
+  if(over>0)m.style.left=(m.offsetLeft-Math.min(over,r.left-12))+'px'};
+addEventListener('resize',()=>{const li=$('.nav li.open');if(li)fitMenu(li)});
 const closeMenus=()=>$$('.nav li[data-i]').forEach(li=>{li.classList.remove('open');$('.top',li).setAttribute('aria-expanded','false')});
 $$('.nav li[data-i]').forEach(li=>{
   const b=$('.top',li);
-  b.addEventListener('click',e=>{e.stopPropagation();const o=li.classList.contains('open');closeMenus();if(!o){li.classList.add('open');b.setAttribute('aria-expanded','true')}});
-  li.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){closeMenus();li.classList.add('open')}});
+  b.addEventListener('click',e=>{e.stopPropagation();const o=li.classList.contains('open');closeMenus();if(!o){li.classList.add('open');fitMenu(li);b.setAttribute('aria-expanded','true')}});
+  li.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){closeMenus();li.classList.add('open');fitMenu(li)}});
   li.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches)li.classList.remove('open')});
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenus()});
