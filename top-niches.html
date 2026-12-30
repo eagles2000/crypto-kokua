@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 5 by Niche: where crypto money is moving · Crypto Kōkua</title>
+<meta name="description" content="Privacy, real-world assets, DeFi, AI and compute, quantum-ready and proof-of-work coins: what each niche is, what happened in 2026, and how we judge a coin.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=32">
+<link rel="stylesheet" href="css/plan.css?v=32">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
+</head>
+<body>
+<main id="main">
+<section class="hero t-night"><div class="wrap">
+ <h1>Top 5 by Niche</h1>
+ <p class="lead" style="margin-top:18px">Money in crypto moves from story to story. These are the six we're following, what happened to each in 2026, and five coins to know in each one, all put through the same five checks.</p>
+ <div class="nv" id="nv"></div><p class="upd" id="upd" role="status">Loading live numbers…</p>
+</div></section>
+<section class="band" id="rules"><div class="wrap">
+ <h2>Five checks for every coin</h2><p class="sub">In 2026 plenty of busy projects had falling coins. A good story isn't enough, so every coin faces the same five questions.</p>
+ <div class="t3" style="margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+  <div class="dial"><h3>Real use</h3><p>Do people outside the team use it today?</p></div>
+  <div class="dial"><h3>Pays the coin</h3><p>Does money the project makes reach people who hold the coin?</p></div>
+  <div class="dial"><h3>Most coins out</h3><p>Are at least 70% of the coins already in circulation? If not, new ones can weigh on the price.</p></div>
+  <div class="dial"><h3>Big enough</h3><p>Is it worth at least $500 million? Smaller coins are easier to push around.</p></div>
+  <div class="dial"><h3>Beat Bitcoin</h3><p>Did it do better than Bitcoin over the past year?</p></div>
+ </div>
+</div></section>
+<div id="ns"></div>
+<section class="band t-night"><div class="wrap">
+ <h2>Before you act on any list</h2><p class="sub">A list like this is a place to start reading, not a shopping list. Niches fall as fast as they rise, and small coins can go to zero. The owner of this site may hold some of the coins shown. No project can pay to be here.</p>
+ <p class="small mut" style="margin-top:20px">Prices, market values and niche totals: <a href="https://www.coingecko.com" target="_blank" rel="noopener">Data by CoinGecko</a>. A coin can count in more than one niche, so the totals overlap. <span id="rv"></span> For education only. Not financial advice.</p>
+ <div class="btns"><a class="btn pri" href="/pulse">See Crypto Pulse</a><a class="btn" href="exit-planner.html">Plan your exit</a></div>
+</div></section>
+</main>
+<script src="js/data.js?v=32"></script>
+<script src="js/site.js?v=32"></script>
+<script src="js/plan.js?v=32"></script>
+<script>{
+const {$}=CK,{esc,ok,usd,big,pct,day,load}=CKT,draft=new URLSearchParams(location.search).get('draft')==='1';
+const mark=(l,x)=>x===true?`<span style="color:var(--ink)"><span class="up">✓</span> ${l}</span>`:x===false?`<span style="color:var(--ink)"><span class="down">✕</span> ${l}</span>`:`<i>? ${l}</i>`;
+const coin=(c,i)=>`<div class="slot"><span class="no">${i+1}</span><div class="nm"><b><a href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener">${esc(c.name)}</a> <span>${esc(c.sym)}</span></b>${c.why?`<span>${esc(c.why)}</span>`:''}</div>
+ <div class="q"><span>Price</span><b>${usd(c.price)}</b></div><div class="q"><span>1 year</span><b>${pct(c.y1)}</b></div><div class="q"><span>Market value</span><b>${big(c.mcap)}</b></div>
+ <div class="ck">${mark('Real use',c.real)}${mark('Pays the coin',c.paid)}${mark('Most coins out'+(ok(c.out)?` (${Math.round(Math.min(1,c.out)*100)}%)`:''),ok(c.out)?c.out>=.7:null)}${mark('Big enough',c.big)}${c.beat==='self'?'<span style="color:var(--ink)">The one to beat</span>':mark('Beat Bitcoin',c.beat)}</div></div>`;
+load('niches',draft?'&draft=1':'').then(d=>{
+ $('#upd').innerHTML=(d.draft?'<b>Draft view.</b> Visitors do not see these coins yet. ':'')+(window.CK_SAMPLE?'Preview data from December 30, 2026.':'Updated '+CK.ago(d.updated)+'.')+(d.btc&&ok(d.btc.y1)?` Bitcoin over the past year: ${pct(d.btc.y1)}`:'');
+ $('#rv').textContent='Lists last reviewed '+day(d.reviewed)+'.';
+ $('#nv').innerHTML=d.niches.map(n=>`<a href="#${n.id}">${esc(n.name)}</a>`).join('')+'<a href="#rules">How we judge</a>';
+ $('#ns').innerHTML=d.niches.map((n,i)=>`<section class="band ${i%2?'':'t-sand'}" id="${n.id}"><div class="wrap"><div class="nh"><div><h2>${esc(n.name)}</h2><p class="lead" style="margin-top:12px">${esc(n.what)}</p></div>${n.group&&n.group.mcap?`<div class="st"><span>Whole niche today</span><b style="font-size:28px">${big(n.group.mcap)}</b><small>${pct(n.group.d1,1)} in 24 hours · <a href="${esc(n.group.url)}" target="_blank" rel="noopener">See every coin ↗</a></small></div>`:''}</div>
+ <div class="t2" style="margin-top:22px"><div><h3 style="font-size:18px">What 2026 showed</h3><p class="mut" style="margin-top:6px">${esc(n.year)}</p></div><div><h3 style="font-size:18px">What to check</h3><p class="mut" style="margin-top:6px">${esc(n.watch)}</p></div></div>
+ <div style="margin-top:14px">${n.coins.map(coin).join('')}${n.coins.length?'':'<div class="slot empty"><span class="no">5</span><div><b style="color:var(--ink);display:block;font-size:17px">Picks coming soon</b>We are still checking coins for this niche against the five questions.</div></div>'}</div>
+ <p class="small mut" style="margin-top:12px">Sources: ${n.src.map(([a,b])=>`<a href="${esc(b)}" target="_blank" rel="noopener">${esc(a)}</a>`).join(', ')}</p></div></section>`).join('');
+ if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+}).catch(()=>{$('#upd').textContent='Live numbers are unavailable right now. Please try again in a few minutes.'});
+}</script>
+</body>
+</html>

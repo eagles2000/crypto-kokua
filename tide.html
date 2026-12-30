@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide Check: a simple Bitcoin cycle gauge · Crypto Kōkua</title>
+<meta name="description" content="Is Bitcoin at high tide or low tide? Five plain-English readings, one score from 0 to 100, and an honest look at how it did in past cycles.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=32">
+<link rel="stylesheet" href="css/plan.css?v=32">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
+</head>
+<body>
+<main id="main">
+<section class="hero t-lagoon"><div class="wrap split">
+ <div><h1>Tide Check</h1>
+  <p class="lead" style="margin-top:18px">Bitcoin has moved in long waves. Tide Check turns five simple readings into one number, so you can see whether the water is high or low compared with past cycles.</p>
+  <p class="lead" id="say" style="color:var(--ink);font-weight:700"></p>
+  <p class="upd" id="upd" role="status">Loading live readings…</p></div>
+ <div class="tank" role="img" aria-label="Tide level" id="tank"><div class="water" id="water"><svg viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22V11q75-14 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V22z"/></svg></div>
+  <span class="mk" style="bottom:88%">High tide, 75 and up</span><span class="mk" style="bottom:25%">Low tide, under 25</span>
+  <div class="rd"><b id="sc">…</b><span id="bd"></span><small>out of 100</small></div></div>
+</div></section>
+<section class="band" id="dials"><div class="wrap">
+ <h2>The five readings</h2><p class="sub">Each one is scored from 0 (low) to 100 (high). The Tide Check number is their plain average, with no secret formula.</p>
+ <div class="t3" id="dl" style="margin-top:26px"></div>
+</div></section>
+<section class="band t-sand" id="history"><div class="wrap">
+ <h2>How it did before</h2><p class="sub">Move across a chart to see any week.</p>
+ <h3 style="margin-top:28px">Tide Check score</h3><div class="plot" id="c1"></div>
+ <h3 style="margin-top:28px">Bitcoin price</h3><p class="small mut" style="margin:4px 0 0">Each step up the scale is ten times the last.</p><div class="plot" id="c2"></div>
+ <div class="t2" style="margin-top:36px;align-items:start">
+  <div><h3>At past turning points</h3><div class="tbl"><table><thead><tr><th>Date</th><th>What happened</th><th class="n">Bitcoin that week</th><th class="n">Score</th></tr></thead><tbody id="tt"></tbody></table></div></div>
+  <div><h3>It can be early, and that hurts</h3><div id="early"></div></div>
+ </div>
+</div></section>
+<section class="band"><div class="wrap">
+ <h2>What it can't tell you</h2>
+ <div class="t2" style="margin-top:22px">
+  <div class="box warn" style="margin:0"><b class="l">Low tide does not mean "buy now"</b>The water can stay low for months and go lower. High tide does not mean the top is in, either.</div>
+  <div class="box" style="margin:0"><b class="l">Only a few cycles exist</b>These scoring points were chosen by looking back at the same cycles shown above, so the past looks tidier than the future will. Three of the five readings also come from price, so they often agree.</div>
+ </div>
+ <div class="btns"><a class="btn pri" href="exit-planner.html">Plan your exit</a><a class="btn" href="tools.html#dca">Try dollar-cost averaging</a></div>
+ <p class="small mut" style="margin-top:26px">Sources: weekly Bitcoin prices from <a href="https://www.kraken.com" target="_blank" rel="noopener">Kraken</a>; mood from the <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">Alternative.me Fear and Greed Index</a>. <span id="mh"></span>For education only. Not financial advice.</p>
+</div></section>
+</main>
+<script src="js/data.js?v=32"></script>
+<script src="js/site.js?v=32"></script>
+<script src="js/plan.js?v=32"></script>
+<script>{
+const {$}=CK,{esc,usd,day,load,plot,redraw}=CKT;let D;
+const P=x=>Math.abs(x*100).toFixed(0)+'%';
+const vs=r=>r>=1?`${P(r-1)} above`:`${P(1-r)} below`;
+const dial=(t,now,s,p,a='Low',b='High')=>`<div class="dial"><h3>${t}</h3><div class="now">${now}</div><div class="meter" role="img" aria-label="Score ${s==null?'not available':s+' out of 100'}"><i style="width:${s||0}%"></i></div><div class="ends"><span>${a}</span><span>${s==null?'Unavailable':'Score '+s}</span><span>${b}</span></div><p>${p}</p></div>`;
+const SAY={'Low tide':'The water is low. In past cycles, readings like this came near the lows, though weeks or months early.','Lower water':'The water is below the middle. Past cycles passed through here on the way up and on the way down.','Middle water':'The water is in the middle. This is the least useful reading, because it could go either way.','Higher water':'The water is rising. Past cycles got excited around here. It is a good time to have an exit plan written down.','High tide':'The water is high. In past cycles, readings like this came near the peaks, though sometimes months early.'};
+function charts(){const h=D.history,x=h.map(r=>r[0]),xt=[];for(let y=new Date(x[0]).getUTCFullYear()+1;y<=new Date(x[x.length-1]).getUTCFullYear();y++)xt.push([Date.UTC(y,0,1),y]);
+ const tip=k=>`Week of ${day(h[k][0])}<br>Score ${h[k][2]} · Bitcoin ${usd(h[k][1])}`;
+ plot($('#c1'),{x,y:h.map(r=>r[2]),min:0,max:100,ticks:[0,25,50,75,100],tf:v=>v,xt,color:'#0f8f85',h:240,left:40,tip,label:'Tide Check score by week',zones:[{a:75,b:100,c:'#dc2626',l:'High tide'},{a:0,b:25,c:'#0f8f85',l:'Low tide'}]});
+ plot($('#c2'),{x,y:h.map(r=>r[1]),min:1000,max:200000,log:true,ticks:[1000,10000,100000],tf:v=>'$'+v/1000+'K',xt,color:'#e8431a',h:220,left:52,tip,label:'Bitcoin price by week'})}
+function draw(){const d=D,k=d.dials;
+ $('#sc').textContent=d.score;$('#bd').textContent=d.band;$('#water').style.height=Math.max(6,Math.min(88,d.score))+'%';$('#tank').setAttribute('aria-label',`Tide Check reads ${d.score} out of 100, ${d.band}`);
+ $('#say').textContent=SAY[d.band];$('#upd').textContent=`Bitcoin ${usd(d.price)}. ${window.CK_SAMPLE?'Preview data from December 30, 2026.':'Updated '+CK.ago(d.updated)+'.'}`;
+ $('#dl').innerHTML=dial('Distance from the record',`${P(k.record.v)} below`,k.record.s,`The record is about ${usd(d.record)}. The last three big drops before this one ended 78% to 87% below their records.`,'Far below','At the record')
+ +dial('Against the 4-year average',vs(k.long.v),k.long.s,`Bitcoin's average weekly price over about four years is ${usd(k.long.ref)}. Falling under it has been rare, and it has happened near past lows.`,'Under it','Far above')
+ +dial('Against the 200-day average',vs(k.short.v),k.short.s,`The average over about 200 days is ${usd(k.short.ref)}. Far above means the price ran up fast. Far below means it fell fast.`,'Fell fast','Ran up fast')
+ +dial('Mood',k.mood.v==null?'Unavailable':`${Math.round(k.mood.v)} out of 100`,k.mood.s,'The 30-day average of the Fear and Greed Index. People tend to feel best near peaks and worst near lows.','Fear','Greed')
+ +dial('Calendar',`Month ${Math.floor(k.calendar.v)}`,k.calendar.s,'Months since the April 2024 halving, when new Bitcoin was cut in half. Recent peaks came around month 17 or 18, and lows around month 29 to 31.','Usual low','Usual peak');
+ $('#tt').innerHTML=d.turns.map(t=>`<tr><td>${day(t.date)}</td><td>${t.kind==='top'?'Near a peak':'Near a low'}</td><td class="n">${usd(t.price)}</td><td class="n"><b>${t.score}</b><br><span class="small mut">${t.band}</span></td></tr>`).join('');
+ $('#early').innerHTML=d.early.map(e=>`<p>In <b>${e.year}</b>, Tide Check first read low tide in ${day(e.first,{day:undefined,month:'long'})} at about ${usd(e.price)}. Bitcoin then fell <b>another ${P(e.further)}</b> over about ${e.weeks} weeks, to ${usd(e.low)}.</p>`).join('')+'<p>Someone who put everything in on the first low reading sat through that whole drop. This is why many people spread purchases out over time.</p>';
+ $('#mh').textContent=d.moodInHistory?'':'The history charts leave out the mood reading where it was not recorded. ';charts()}
+load('tide').then(d=>{D=d;draw();redraw(charts)}).catch(()=>{$('#upd').textContent='Live readings are unavailable right now. Please try again in a few minutes.';$('#sc').textContent='n/a'});
+}</script>
+</body>
+</html>

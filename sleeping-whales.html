@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleeping Whales: old Bitcoin on the move · Crypto Kōkua</title>
+<meta name="description" content="Watch Bitcoin that sat still for five years or more wake up and move, with a plain-English note on what each move could mean.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=32">
+<link rel="stylesheet" href="css/plan.css?v=32">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
+</head>
+<body>
+<main id="main">
+<section class="hero t-night"><div class="wrap">
+ <h1>Sleeping Whales</h1>
+ <p class="lead" style="margin-top:18px">Some Bitcoin sits untouched for five, ten, even fifteen years or more. When it wakes up, people notice. This page shows each wake-up from the last 30 days and says in plain English what it could mean.</p>
+ <p class="upd" id="upd" role="status">Loading wake-ups…</p>
+ <div class="tiles" id="tiles"></div>
+</div></section>
+<section class="band" id="moves"><div class="wrap">
+ <h2>Recent wake-ups</h2>
+ <p class="sub">Company storage moves are hidden to start with. An exchange shuffling its own vaults isn't a whale waking up, and counting it would badly inflate the numbers.</p>
+ <div class="filters noprint" style="margin-top:22px" id="fk"><button data-v="real" aria-pressed="true">Wake-ups</button><button data-v="exchange" aria-pressed="false">Sent to an exchange</button><button data-v="all" aria-pressed="false">Include company storage</button></div>
+ <div class="filters noprint" style="margin-top:8px" id="fa"><button data-v="5" aria-pressed="true">5+ years asleep</button><button data-v="10" aria-pressed="false">10+</button><button data-v="15" aria-pressed="false">15+</button></div>
+ <h3 style="margin-top:30px">Bitcoin that woke up, by day</h3><div class="plot" id="ch"></div>
+ <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:30px"><h3 id="cnt"></h3><label class="small" style="font-weight:700">Sort by <select id="so" style="font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="t">Newest</option><option value="btc">Largest</option><option value="yrs">Longest asleep</option></select></label></div>
+ <div id="list" style="margin-top:8px"></div>
+ <div class="btns"><button class="btn" id="more" hidden>Show more</button></div>
+</div></section>
+<section class="band t-sand"><div class="wrap">
+ <h2>Moving is not selling</h2>
+ <div class="t2" style="margin-top:22px">
+  <div><h3>Why old coins move</h3><p class="mut" style="margin-top:8px">The owner bought a new hardware wallet. A family settled an estate. A company moved vaults. Someone wanted a safer address type because of quantum computing worries. Or yes, someone is getting ready to sell.</p></div>
+  <div><h3>What to watch for</h3><p class="mut" style="margin-top:8px">Coins landing at an exchange are the ones most likely to be sold, though even that isn't certain. A single move means little. Many large, old moves to exchanges in the same week would be worth noticing.</p></div>
+  <div><h3>The quantum connection</h3><p class="mut" style="margin-top:8px">Bitcoin's oldest addresses show their public key to everyone, which makes them the first concern if quantum computers get strong enough. Open any wake-up and tap <b>Look closer</b> to see whether it came from one. <a href="/quantum-check"><b>Check your own address</b></a>.</p></div>
+  <div><h3>What we can't see</h3><p class="mut" style="margin-top:8px">Nobody can tell from the blockchain who owns an address. Names appear only where the data source recognizes a company, and it misses many. Hiding very large unnamed moves is our best guess, not a fact.</p></div>
+ </div>
+ <p class="small mut" style="margin-top:30px">Data from <a href="https://btc.network/notable-transactions" target="_blank" rel="noopener">btc.network</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; filtered, grouped and explained by Crypto Kōkua. It lists moves of about 100 BTC or more of long-unmoved coins, plus coins from Bitcoin's first years. Look closer uses <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a>. For education only. Not financial advice.</p>
+</div></section>
+</main>
+<script src="js/data.js?v=32"></script>
+<script src="js/site.js?v=32"></script>
+<script src="js/plan.js?v=32"></script>
+<script>{
+const {$,$$}=CK,{esc,usd,big,day,load,plot,redraw}=CKT;let D,kind='real',age=5,sort='t',show=15;
+const n=x=>x.toLocaleString('en-US',{maximumFractionDigits:x<100?1:0}),y=x=>Math.floor(x);
+const pick=()=>D.moves.filter(m=>m.yrs>=age&&(kind==='all'||(kind==='exchange'?m.kind==='exchange':m.kind!=='house')));
+const says=m=>{const many=m.txs.length>1?`${m.txs.length} moves that look like one owner. `:'';
+ if(m.kind==='house')return m.from?`${esc(m.from)} moving its own stored coins. Not a wake-up.`:'Very large with no name attached. Most likely a company moving its vault.';
+ if(m.kind==='exchange')return many+`Sent to ${esc(m.to)}. This is the kind of move that can come before a sale.`;
+ if(m.early)return many+'Coins from Bitcoin\'s first years. No sign yet that they went to an exchange.';
+ return many+'Went to an address nobody has named. No sign of a sale so far.'};
+function card(m,i){return `<details class="wm" data-i="${i}"><summary><span class="a"><b>${n(m.btc)} BTC</b><span>${m.usd?'about '+big(m.usd)+' that day':''}</span></span><span class="y"><b>${y(m.yrs)} years</b><span>${day(m.t,{year:undefined})}</span></span><span class="d">${m.kind==='exchange'?'<span class="pill ex">To an exchange</span>':m.kind==='house'?'<span class="pill">Company storage</span>':m.early?'<span class="pill">First-years coins</span>':''}${says(m)}</span></summary>
+ <div class="in"><p>These coins last moved around ${new Date(m.t-m.days*864e5).getUTCFullYear()}. ${m.txs.length>1?'The transactions:':'The transaction:'} ${m.txs.slice(0,10).map(t=>`<a href="https://mempool.space/tx/${t}" target="_blank" rel="noopener">${t.slice(0,8)}…${t.slice(-4)}</a>`).join(', ')}${m.txs.length>10?' and more':''}</p><button class="btn sm" data-look="${m.txs[0]}">Look closer</button><div class="lk" role="status" style="margin-top:12px"></div></div></details>`}
+function list(){const a=pick().sort((p,q)=>q[sort]-p[sort]);$('#cnt').textContent=`${a.length} ${a.length===1?'wake-up':'wake-ups'}`;
+ $('#list').innerHTML=a.length?a.slice(0,show).map(card).join(''):'<p class="mut">Nothing matches in the last 30 days. Try a shorter sleep or a different filter.</p>';$('#more').hidden=a.length<=show}
+function chart(){const end=Math.floor(new Date(D.updated)/864e5),x=[...Array(30)].map((_,i)=>(end-29+i)*864e5),v=x.map(()=>0),c=x.map(()=>0);pick().forEach(m=>{const k=Math.floor(m.t/864e5)-(end-29);if(k>=0&&k<30){v[k]+=m.btc;c[k]++}});
+ const mx=Math.max(...v,1),p=10**Math.floor(Math.log10(mx)),u=[1,2,5,10].map(k=>k*p).find(k=>mx/k<=1)||mx,el=$('#ch');
+ plot(el,{bars:true,bw:Math.max(6,((el.clientWidth||800)-66)/30),x,y:v,min:0,max:u,ticks:[0,u/2,u],tf:t=>t>=1000?t/1000+'K':n(t),xt:x.map(t=>[t,day(t,{year:undefined})]),color:'#e8431a',h:210,left:48,label:'Old Bitcoin moved each day for 30 days',tip:k=>`${day(x[k])}<br>${n(v[k])} BTC in ${c[k]} ${c[k]===1?'wake-up':'wake-ups'}`})}
+function tiles(){const a=D.moves.filter(m=>m.kind!=='house'),sum=a.reduce((s,m)=>s+m.btc,0),ex=a.filter(m=>m.kind==='exchange').reduce((s,m)=>s+m.btc,0),b=a.reduce((p,m)=>!p||m.btc>p.btc?m:p,null),o=a.reduce((p,m)=>!p||m.yrs>p.yrs?m:p,null),t=(l,v,s)=>`<div class="st"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
+ $('#tiles').innerHTML=a.length?t('Woke up in 30 days',n(sum)+' BTC',a.length+' wake-ups')+t('Seen going to an exchange',n(ex)+' BTC',ex?Math.round(ex/sum*100)+'% of the total':'None spotted')+t('Biggest',n(b.btc)+' BTC',day(b.t,{year:undefined}))+t('Longest asleep',y(o.yrs)+' years',n(o.btc)+' BTC on '+day(o.t,{year:undefined})):''}
+const all=()=>{list();chart()};
+const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$$(id+' button').forEach(q=>q.setAttribute('aria-pressed',q===b));fn(b.dataset.v);show=15;all()});
+seg('#fk',v=>kind=v);seg('#fa',v=>age=+v);$('#so').onchange=e=>{sort=e.target.value;list()};$('#more').onclick=()=>{show+=20;list()};
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('[data-look]');if(!b)return;const out=b.nextElementSibling;b.disabled=true;out.textContent='Looking…';
+ try{const u='https://mempool.space/api/tx/'+b.dataset.look,[tx,sp]=await Promise.all([fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(u+'/outspends').then(r=>r.ok?r.json():null).catch(()=>null)]);
+  const val=f=>tx.vin.filter(f).reduce((s,i)=>s+(i.prevout?i.prevout.value:0),0),tot=val(()=>true),old=val(i=>i.prevout&&i.prevout.scriptpubkey_type==='p2pk'),outs=tx.vout.filter(o=>o.value>0),moved=sp?tx.vout.filter((o,i)=>o.value>0&&sp[i]&&sp[i].spent).length:null;
+  out.innerHTML=`<ul style="margin:0;padding-left:20px"><li>${old>tot/2?'It came from one of Bitcoin\'s oldest address types, where the public key was already showing. Moving off it is a sensible quantum safety step.':'It did not come from the oldest address type with a public key on display.'}</li><li>The coins went to ${outs.length} ${outs.length===1?'address':'addresses'}. ${outs.length===1?'One new address often means the owner upgraded a wallet.':outs.length===2?'Two often means a payment plus change back to the owner.':'Several addresses can mean the coins were split up or paid out.'}</li>${moved==null?'':`<li>${moved?`${moved} of ${outs.length} ${moved===1?'has':'have'} moved again since.`:'They have stayed put since then.'}</li>`}</ul>`}
+ catch(err){out.textContent='The details could not load just now. You can open the transaction link above instead.'}b.disabled=false});
+load('whales').then(d=>{D=d;$('#upd').textContent=window.CK_SAMPLE?'Preview data from December 2026.':'Updated '+CK.ago(d.updated)+'. Refreshes about every 15 minutes.';tiles();all();redraw(chart)}).catch(()=>{$('#upd').textContent='Live data is unavailable right now. Please try again in a few minutes.'});
+}</script>
+</body>
+</html>

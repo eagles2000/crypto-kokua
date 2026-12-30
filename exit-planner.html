@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exit Planner: decide when to sell before you need to · Crypto Kōkua</title>
+<meta name="description" content="Compare five ways to sell your crypto, after federal and Hawaiʻi tax, and see how each one holds up if you are wrong about the price.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=32">
+<link rel="stylesheet" href="css/plan.css?v=32">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.ck=t}catch(e){}</script>
+</head>
+<body>
+<main id="main">
+<section class="hero t-ember noprint"><div class="wrap">
+ <h1>Exit Planner</h1>
+ <p class="lead" style="margin-top:18px">Most people plan when to buy and never plan when to sell. Compare five simple exit plans, after tax, and see how each one holds up if you turn out to be wrong.</p>
+</div></section>
+<section class="band t-sand noprint" id="you"><div class="wrap">
+ <h2>Your numbers</h2><p class="sub">Everything stays in your browser. Nothing is sent to us.</p>
+ <div class="t3" style="margin-top:24px;align-items:start">
+  <div class="widget"><h3 style="margin-bottom:14px">What you own</h3>
+   <label class="f">Coin<select id="eC"><option value="bitcoin">Bitcoin</option><option value="ethereum">Ethereum</option><option value="ripple">XRP</option><option value="solana">Solana</option><option value="cardano">Cardano</option><option value="zcash">Zcash</option><option value="hyperliquid">Hyperliquid</option><option value="near">NEAR</option><option value="theta-token">Theta</option><option value="other">Something else</option></select></label>
+   <label class="f">How many coins<input id="eN" type="number" min="0" step="any" value="0.5"></label>
+   <label class="f">What you paid per coin, on average ($)<input id="eB" type="number" min="0" step="any" value="30000"></label>
+   <label class="f">Price today ($)<input id="eP" type="number" min="0" step="any" value="48670"></label><p class="small mut" id="pm" role="status" style="margin:6px 0 0"></p></div>
+  <div class="widget"><h3 style="margin-bottom:14px">Your best guess</h3>
+   <label class="f">Peak price ($)<input id="eK" type="number" min="0" step="any" value="126000"></label>
+   <label class="f">Peak month<input id="eD" type="month" value="2029-10"></label>
+   <label class="f">Drop after the peak (%)<input id="eA" type="number" min="0" max="99" value="70"></label>
+   <p class="small mut" style="margin:10px 0 0">For Bitcoin we start with the old record, about $126,000, and a date that fits the past four-year rhythm. These are placeholders, not forecasts. Bitcoin's last four big drops ran from 68% to 87%.</p></div>
+  <div class="widget"><h3 style="margin-bottom:14px">Your taxes</h3>
+   <label class="f">Filing status<select id="eS"><option value="s">Single</option><option value="m">Married filing jointly</option></select></label>
+   <label class="f">Other taxable income each year ($)<input id="eI" type="number" min="0" step="any" value="40000"></label>
+   <label class="f" style="display:flex;gap:10px;align-items:center"><input id="eL" type="checkbox" checked style="width:auto;margin:0"> I will have held it over a year when I sell</label>
+   <label class="f" style="display:flex;gap:10px;align-items:center"><input id="eH" type="checkbox" checked style="width:auto;margin:0"> Include Hawaiʻi state tax</label>
+   <p class="small mut" style="margin:10px 0 0">Uses 2026 federal rates for every year. Hawaiʻi is shown at the top rate, 7.25% long term or 11% short term, so yours may be lower.</p></div>
+ </div></div></section>
+<section class="band noprint" id="plans"><div class="wrap">
+ <h2>Five plans, three futures</h2><p class="sub">Each number is what you would have in total after tax, about 14 months after your peak month: cash from sales plus the coins you still hold, valued as if sold that day.</p>
+ <div id="warn"></div>
+ <div class="tbl wide pt"><table><thead><tr><th>Plan</th><th class="n">It reaches your peak</th><th class="n">It only gets halfway</th><th class="n">It never takes off</th><th class="n">Best minus worst</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p class="lead" id="take" style="color:var(--ink);font-weight:600;margin-top:18px"></p>
+ <div style="margin-top:36px"><h3 id="ct"></h3><div class="tgl" id="sg" style="margin-top:12px"></div><div class="plot" id="ch"></div><p class="small mut" id="cn" style="margin-top:8px"></p></div>
+</div></section>
+<section class="band t-sand" id="write"><div class="wrap">
+ <h2 class="noprint">Your plan, in writing</h2><p class="sub noprint">People sell badly in the moment, when prices are flying or crashing. A written plan lets the calm version of you decide.</p>
+ <div class="paper" id="pp" style="margin-top:22px"></div>
+ <div class="btns noprint"><button class="btn pri" id="cp">Copy my plan</button><button class="btn" id="pr">Print it</button></div>
+</div></section>
+<section class="band noprint"><div class="wrap">
+ <h2>How the futures work</h2>
+ <div class="t2" style="margin-top:20px"><p class="mut"><b style="color:var(--ink)">They're tests, not forecasts.</b> The first climbs in a straight line to your peak and then drops. The second gets half that far. The third slides to half of today's price and stays there. Real prices jump around, which can trigger price targets sooner or skip them.</p>
+ <p class="mut"><b style="color:var(--ink)">What's left out.</b> Trading fees, slippage, new purchases, coins bought at different prices, and any tax benefit from a loss. In a straight-line test, holding always looks worst when the price drops at the end. If the drop never comes, holding wins.</p></div>
+ <div class="btns"><a class="btn" href="tide.html">See Tide Check</a><a class="btn" href="tools.html">Sell, borrow or Roth</a><a class="btn" href="learn.html#taxes" data-open="taxes">Tax lesson</a></div>
+ <p class="small mut" style="margin-top:22px">Prices from CoinGecko. For education only. Not financial or tax advice. Talk to a tax professional before a large sale.</p>
+</div></section>
+</main>
+<script src="js/data.js?v=32"></script>
+<script src="js/site.js?v=32"></script>
+<script src="js/plan.js?v=32"></script>
+<script src="js/exit-math.js?v=32"></script>
+<script>{
+const {$,$$}=CK,{usd,day,plot,redraw}=CKT,X=CKExit;let plan='ladder',fut='hit',R,I,S;
+const v=id=>Math.max(0,+$(id).value||0),names={hold:['Just hold','Never sell. The comparison point.'],target:['One target','Sell everything at your peak price.'],ladder:['Price ladder','Sell a quarter at each of four rising prices.'],calendar:['By the calendar','Sell equal parts monthly for a year around your peak month.'],cost:['Take back what you paid','Sell enough to recover your cost, then hold the rest.']};
+const mon=t=>new Date(t).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
+const num=x=>x.toLocaleString('en-US',{maximumFractionDigits:x<1?6:x<100?4:0});
+function text(){const r=X.rulesFor(plan,I),c=$('#eC').value==='other'?'coins':$('#eC').selectedOptions[0].textContent,L=[`MY EXIT PLAN: ${names[plan][0]}`,`Written ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`,'',`I own ${num(I.coins)} ${c}. I paid about ${usd(I.cost)} each. The price today is ${usd(I.price)}.`,''];
+ if(plan==='hold')L.push('I do not plan to sell. I accept that the value could fall 70% or more and stay there for years.');
+ (r.rungs||[]).forEach(g=>L.push(`[  ]  When the price reaches ${usd(g.at)}, sell ${num(I.coins*g.share)} (${Math.round(g.share*100)}%).`));
+ (r.dates||[]).forEach(g=>L.push(`[  ]  In ${mon(g.t)}, sell ${num(I.coins*g.share)}, whatever the price is.`));
+ if(plan==='cost')L.push('       That should cover what I paid, after tax. I hold the rest.');
+ if(plan==='target'||plan==='ladder')L.push('','If my prices are never reached, I will review this plan by:  ____________________');
+ L.push('','I will set money aside for tax each time I sell.','I will not change this plan on a day when the price moved more than 10%.','','Signed: ____________________','','Made with the Exit Planner at cryptokokua.com. For education only, not financial advice.');return L.join('\n')}
+function chart(){const sc=S.list.find(s=>s.id===fut),r=R[plan][fut],x=[];for(let t=I.now;t<S.end;t+=(S.end-I.now)/90)x.push(t);x.push(I.peakDate,S.end);x.sort((a,b)=>a-b);const y=x.map(sc.f),mx=Math.max(...y,...r.sales.map(s=>s.p))*1.12,p=10**Math.floor(Math.log10(mx)),u=[.25,.5,1,2,2.5,5].map(k=>k*p).find(k=>mx/k<=5),tk=[];for(let k=0;k<=mx;k+=u)tk.push(k);const xt=[];for(let a=new Date(I.now).getUTCFullYear()+1;Date.UTC(a,0,1)<S.end;a++)xt.push([Date.UTC(a,0,1),a]);
+ $('#ct').textContent=`${names[plan][0]}: ${sc.name.toLowerCase()}`;
+ plot($('#ch'),{x,y,min:0,max:mx,ticks:tk,tf:k=>k>=1000?'$'+(k/1000).toLocaleString('en-US')+'K':usd(k),xt,color:'#e8431a',h:260,left:58,dots:r.sales.map(s=>({x:s.t,y:s.p})),label:'Price path with each sale marked',tip:k=>`${mon(x[k])}<br>${usd(y[k])}`});
+ const sold=r.sales.reduce((a,s)=>a+s.c,0);$('#cn').textContent=r.sales.length?`Each dot is a sale. ${r.sales.length} ${r.sales.length===1?'sale':'sales'}, ${Math.round(sold/I.coins*100)}% of your coins sold. Cash after tax: ${usd(r.cash)}. Coins still held: ${usd(r.rest)} after tax. Estimated tax in all: ${usd(r.totalTax)}.`:`No sales happen in this future. You still hold everything, worth about ${usd(r.rest)} after tax at the end.`}
+function draw(){const m=/^(\d{4})-(\d{2})$/.exec($('#eD').value),now=Date.now();let pd=m?Date.UTC(+m[1],m[2]-1,15):now+2.8*31557600000;const w=[];
+ if(pd<now+45*864e5){pd=now+45*864e5;w.push('Pick a peak month at least two months away. We used the closest date we can.')}
+ I={now,coins:v('#eN'),cost:v('#eB'),price:v('#eP'),peak:v('#eK'),peakDate:pd,afterDrop:Math.min(99,v('#eA')),status:$('#eS').value,income:v('#eI'),longTerm:$('#eL').checked,hawaii:$('#eH').checked};
+ if(!I.coins||!I.price){$('#warn').innerHTML='<div class="box warn">Enter how many coins you own and the price today to see your plans.</div>';$('#tb').innerHTML='';$('#take').textContent='';$('#pp').textContent='';$('#ch').innerHTML='';$('#cn').textContent='';$('#ct').textContent='';return}
+ if(I.peak<=I.price){I.peak=I.price*1.01;w.push('Your peak price needs to be above the price today for the price plans to make sense.')}
+ if(m&&pd<Date.UTC(new Date(now).getUTCFullYear()+1,new Date(now).getUTCMonth(),1)&&I.longTerm)w.push('Your peak is less than a year away. If you bought recently, untick the box about holding over a year.');
+ const back=X.rulesFor('cost',I).rungs[0];if(!I.cost)w.push('With no cost entered, the plan that takes back what you paid has nothing to sell.');else if(back&&back.at>I.peak)w.push(`The plan that takes back what you paid waits for ${usd(back.at)}, which is above your peak, so it never sells.`);
+ S=X.scenarios(I);R={};X.PLANS.forEach(p=>{R[p]={};S.list.forEach(s=>R[p][s.id]=X.run(p,I,s,S.end))});
+ $('#warn').innerHTML=w.map(t=>`<div class="box warn">${t}</div>`).join('');
+ const best={};S.list.forEach(s=>{const a=X.PLANS.map(p=>R[p][s.id].total),mx=Math.max(...a);best[s.id]=mx-Math.min(...a)>mx*.005?mx:null});
+ $('#tb').innerHTML=X.PLANS.map(p=>{const t=S.list.map(s=>R[p][s.id].total);return `<tr data-p="${p}" aria-selected="${p===plan}"><td><button>${names[p][0]}</button><small>${names[p][1]}</small></td>${S.list.map(s=>`<td class="n" data-l="${s.name}"><span class="${best[s.id]!=null&&R[p][s.id].total>=best[s.id]-1?'best':''}">${usd(R[p][s.id].total)}</span></td>`).join('')}<td class="n" data-l="Best minus worst">${usd(Math.max(...t)-Math.min(...t))}</td></tr>`}).join('');
+ const reg=p=>Math.max(...S.list.map(s=>Math.max(...X.PLANS.map(q=>R[q][s.id].total))-R[p][s.id].total)),ord=[...X.PLANS].sort((a,b)=>reg(a)-reg(b));
+ $('#take').textContent=I.afterDrop<5?'With little or no drop after the peak, selling early gives up gains. Try a bigger drop to test the plans.':`With these numbers, "${names[ord[0]][0]}" leaves the smallest regret: at most ${usd(reg(ord[0]))} behind the best plan in any of the three futures. Change your guesses and see if that holds.`;
+ $('#sg').innerHTML=S.list.map(s=>`<button data-f="${s.id}" aria-pressed="${s.id===fut}">${s.name}</button>`).join('');chart();$('#pp').textContent=text();
+ try{localStorage.setItem('ck-exit',JSON.stringify({c:$('#eC').value,n:$('#eN').value,b:$('#eB').value,k:$('#eK').value,d:$('#eD').value,a:$('#eA').value,s:$('#eS').value,i:$('#eI').value,l:I.longTerm,h:I.hawaii,p:$('#eP').value,plan}))}catch(e){}}
+let ask=0;async function price(fill){const id=$('#eC').value,k=++ask;if(id==='other'){$('#pm').textContent='Type the price yourself.';return}
+ if(window.CK_SAMPLE){const q=window.CK_SAMPLE.prices[id];if(q)$('#eP').value=q;$('#pm').textContent=q?'Preview price from December 30, 2026.':'Type the price yourself.'}
+ else{$('#pm').textContent='Getting the live price…';try{const r=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${id}&vs_currencies=usd`);if(!r.ok)throw 0;const q=(await r.json())[id].usd;if(k!==ask)return;$('#eP').value=q;$('#pm').textContent='Live price from CoinGecko.'}catch(e){if(k!==ask)return;if(fill)$('#eP').value='';$('#pm').textContent='The live price did not load. Type it yourself.'}}
+ if(fill){const q=v('#eP');if(q){const z=+(q*2.5).toPrecision(3);$('#eK').value=id==='bitcoin'?126000:z;$('#eB').value=+(q*.6).toPrecision(3)}}draw()}
+try{const o=JSON.parse(localStorage.getItem('ck-exit'));if(o){[['#eC','c'],['#eN','n'],['#eB','b'],['#eK','k'],['#eD','d'],['#eA','a'],['#eS','s'],['#eI','i'],['#eP','p']].forEach(([q,k])=>{if(o[k]!=null)$(q).value=o[k]});$('#eL').checked=o.l;$('#eH').checked=o.h;if(names[o.plan])plan=o.plan}}catch(e){}
+['#eN','#eB','#eP','#eK','#eD','#eA','#eS','#eI','#eL','#eH'].forEach(q=>$(q).addEventListener('input',draw));
+$('#eC').addEventListener('change',()=>price(true));
+$('#tb').addEventListener('click',e=>{const r=e.target.closest('[data-p]');if(r){plan=r.dataset.p;draw()}});
+$('#sg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fut=b.dataset.f;draw()}});
+$('#pr').onclick=()=>print();$('#cp').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText($('#pp').textContent);ok=true}catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents($('#pp'));s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(x){}}$('#cp').textContent=ok?'Copied':'Press Ctrl+C to copy';setTimeout(()=>$('#cp').textContent='Copy my plan',2200)};
+draw();price(false);redraw(()=>{if(R&&I.coins&&I.price)chart()});
+}</script>
+</body>
+</html>

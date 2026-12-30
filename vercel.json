@@ -22,6 +22,26 @@
   ],
   "rewrites": [
     {
+      "source": "/tide",
+      "destination": "/tide.html"
+    },
+    {
+      "source": "/sleeping-whales",
+      "destination": "/sleeping-whales.html"
+    },
+    {
+      "source": "/who-pays",
+      "destination": "/who-pays.html"
+    },
+    {
+      "source": "/exit-planner",
+      "destination": "/exit-planner.html"
+    },
+    {
+      "source": "/top-niches",
+      "destination": "/top-niches.html"
+    },
+    {
       "source": "/pulse",
       "destination": "/pulse.html"
     },
@@ -67,6 +87,9 @@
       "maxDuration": 15
     },
     "api/pulse.js": {
+      "maxDuration": 30
+    },
+    "api/live.js": {
       "maxDuration": 30
     }
   },

@@ -1,0 +1,60 @@
+/* Styles shared by Tide Check, Sleeping Whales, Who Pays?, Exit Planner and Top 5 by Niche */
+section[id]{scroll-margin-top:90px}
+.t2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.t3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:24px}
+.sub{max-width:44em;margin-top:12px;color:var(--mut)}
+.src a{font-weight:700}.tbl td b.big{font-size:16px}
+.tbl.wide table{min-width:760px}
+.upd{margin:18px 0 0;font-size:14px;font-weight:600;color:var(--mut)}
+/* tide */
+.tank{position:relative;height:clamp(280px,34vw,380px);border-radius:28px;overflow:hidden;background:linear-gradient(#0a3f3c,#072e2c);border:1px solid #1d6661}
+.tank .water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#38b2a6,#0f6f68);transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+.tank .water svg{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:22px;fill:#38b2a6;animation:wv 9s linear infinite}
+@keyframes wv{to{transform:translateX(-50%)}}
+.tank .mk{position:absolute;right:18px;left:auto;font-size:13px;font-weight:700;color:#cfeeea;transform:translateY(50%);display:flex;align-items:center;gap:8px}
+.tank .mk:after{content:"";width:26px;height:2px;background:#cfeeea;opacity:.6}
+.tank .rd{position:absolute;left:clamp(20px,3vw,34px);top:clamp(18px,3vw,30px);color:#fff}
+.tank .rd b{display:block;font-size:clamp(64px,9vw,112px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.tank .rd span{font-size:clamp(20px,2.2vw,28px);font-weight:800}.tank .rd small{display:block;color:#cfeeea;font-weight:600;font-size:14px;margin-top:4px}
+.dial{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.dial h3{font-size:20px}.dial .now{font-size:26px;font-weight:800;margin:8px 0 2px;letter-spacing:-.02em}.dial p{font-size:15px;color:var(--mut);margin:10px 0 0}
+.meter{position:relative;height:10px;border-radius:9px;background:var(--soft);margin:14px 0 6px}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:#1f9d92;min-width:4px}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--mut)}
+/* charts */
+.plot{position:relative;margin-top:18px}.plot svg{display:block;width:100%;overflow:visible}
+.plot text{font:600 12px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--mut)}.plot .grid{stroke:var(--line);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:600;line-height:1.4;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
+.tip.on{opacity:1}
+/* whales */
+.wm{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-top:10px}
+.wm summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:minmax(130px,1fr) minmax(110px,.8fr) minmax(0,2.4fr) 24px;gap:16px;align-items:center}
+.wm summary::-webkit-details-marker{display:none}.wm summary:after{content:"+";font-size:24px;font-weight:700;color:var(--ember);text-align:right}.wm[open] summary:after{content:"\2212"}
+.wm .a b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em}.wm .a span,.wm .y span{font-size:13px;color:var(--mut);font-weight:600}.wm .y b{display:block;font-size:17px}
+.wm .d{font-size:15px}.wm .in{padding:0 20px 18px;font-size:15px;color:var(--mut)}.wm .in a{font-weight:700;color:var(--ink)}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--ink);margin:0 6px 4px 0}
+.pill.ex{background:color-mix(in srgb,var(--down) 16%,transparent)}
+/* who pays */
+.askw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;margin-top:26px;align-items:start}
+.askw .opts{display:grid;gap:8px}.askw .opts button{font:inherit;font-weight:700;text-align:left;padding:14px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:50px}
+.askw .opts button:hover{border-color:var(--ember)}.askw .opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ans{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}.ans h3{font-size:clamp(24px,2.6vw,32px)}.ans h4{margin:20px 0 6px;font-size:16px}.ans ul,.ans ol{margin:0;padding-left:20px}.ans li{margin:5px 0}
+/* exit planner */
+.pt td.n{font-variant-numeric:tabular-nums}.pt tr{cursor:pointer}.pt tr[aria-selected=true] td{background:var(--soft)}.pt button{font:inherit;font-weight:800;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ember)}
+.pt td small{display:block;color:var(--mut);font-weight:600;font-size:12.5px}
+.best{font-weight:800}.best:after{content:" best";font-size:11.5px;color:var(--ember)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px);white-space:pre-wrap;font-size:16px;line-height:1.7}
+/* niches */
+.nv{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.nv a{border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;text-decoration:none}.nv a:hover{border-color:var(--ember)}
+.nh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.slot{display:grid;grid-template-columns:44px minmax(0,1.3fr) repeat(3,minmax(74px,.6fr)) minmax(0,1.7fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:8px}
+.slot .no{font-size:24px;font-weight:800;color:var(--ember)}.slot .nm b{display:block;font-size:17px}.slot span{font-size:12.5px;color:var(--mut);font-weight:600}.slot span.up{color:var(--up)}.slot span.down{color:var(--down)}html[data-ck=dark] .slot span.up{color:var(--upD)}html[data-ck=dark] .slot span.down{color:var(--downD)}.slot .q b span{font-size:inherit;font-weight:800}.slot .q b{display:block;font-size:15.5px;font-variant-numeric:tabular-nums}
+.slot .ck{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:700}.slot .ck i{font-style:normal;color:var(--mut)}
+.slot.empty{grid-template-columns:44px 1fr;border-style:dashed;background:transparent;color:var(--mut)}
+@media(max-width:900px){.t2,.t3,.askw,.nh{grid-template-columns:1fr}.slot{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}.slot .no{grid-column:span 1}.slot .nm{grid-column:span 5}.slot .q{grid-column:span 2}.slot .ck{grid-column:1/-1}
+ .wm summary{grid-template-columns:1fr 1fr 20px}.wm .d{grid-column:1/-1;grid-row:2}}
+@media(max-width:760px){.pt .tbl,.tbl.pt{border:0}.pt table{min-width:0!important}.pt thead{display:none}.pt tr{display:block;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;background:var(--card)}.pt tr[aria-selected=true]{border-color:var(--ember)}.pt td,.pt tr[aria-selected=true] td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;background:none}.pt td:first-child,.pt tr[aria-selected=true] td:first-child{display:block;font-size:17px;padding-bottom:8px}.pt td[data-l]:before{content:attr(data-l);color:var(--mut);font-weight:600}
+ #sg{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.tank .water svg{animation:none}.tank .water{transition:none}}
+@media print{.hdr,.ticker,.mnav,.ftr,.noprint{display:none!important}.band{padding:12px 0}.paper{border:0;padding:0}}
+#early{margin-top:14px}
