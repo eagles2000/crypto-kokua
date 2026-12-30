@@ -52,7 +52,7 @@ const {$,$$}=CK,{esc,usd,big,day,load,plot,redraw}=CKT;let D,kind='real',age=5,s
 const n=x=>x.toLocaleString('en-US',{maximumFractionDigits:x<100?1:0}),y=x=>Math.floor(x);
 const pick=()=>D.moves.filter(m=>m.yrs>=age&&(kind==='all'||(kind==='exchange'?m.kind==='exchange':m.kind!=='house')));
 const says=m=>{const many=m.txs.length>1?`${m.txs.length} moves that look like one owner. `:'';
- if(m.kind==='house')return m.from?`${esc(m.from)} moving its own stored coins. Not a wake-up.`:'Very large with no name attached. Most likely a company moving its vault.';
+ if(m.kind==='house')return m.from?`${esc(m.from)} moving its own stored coins. Not a wake-up.`:many+'Very large with no name attached. Most likely a company moving its vault.';
  if(m.kind==='exchange')return many+`Sent to ${esc(m.to)}. This is the kind of move that can come before a sale.`;
  if(m.early)return many+'Coins from Bitcoin\'s first years. No sign yet that they went to an exchange.';
  return many+'Went to an address nobody has named. No sign of a sale so far.'};
@@ -64,7 +64,7 @@ function chart(){const end=Math.floor(new Date(D.updated)/864e5),x=[...Array(30)
  const mx=Math.max(...v,1),p=10**Math.floor(Math.log10(mx)),u=[1,2,5,10].map(k=>k*p).find(k=>mx/k<=1)||mx,el=$('#ch');
  plot(el,{bars:true,bw:Math.max(6,((el.clientWidth||800)-66)/30),x,y:v,min:0,max:u,ticks:[0,u/2,u],tf:t=>t>=1000?t/1000+'K':n(t),xt:x.map(t=>[t,day(t,{year:undefined})]),color:'#e8431a',h:210,left:48,label:'Old Bitcoin moved each day for 30 days',tip:k=>`${day(x[k])}<br>${n(v[k])} BTC in ${c[k]} ${c[k]===1?'wake-up':'wake-ups'}`})}
 function tiles(){const a=D.moves.filter(m=>m.kind!=='house'),sum=a.reduce((s,m)=>s+m.btc,0),ex=a.filter(m=>m.kind==='exchange').reduce((s,m)=>s+m.btc,0),b=a.reduce((p,m)=>!p||m.btc>p.btc?m:p,null),o=a.reduce((p,m)=>!p||m.yrs>p.yrs?m:p,null),t=(l,v,s)=>`<div class="st"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
- $('#tiles').innerHTML=a.length?t('Woke up in 30 days',n(sum)+' BTC',a.length+' wake-ups')+t('Seen going to an exchange',n(ex)+' BTC',ex?Math.round(ex/sum*100)+'% of the total':'None spotted')+t('Biggest',n(b.btc)+' BTC',day(b.t,{year:undefined}))+t('Longest asleep',y(o.yrs)+' years',n(o.btc)+' BTC on '+day(o.t,{year:undefined})):''}
+ $('#tiles').innerHTML=a.length?t('Woke up in 30 days',n(sum)+' BTC',a.length+' wake-ups')+t('Seen going to an exchange',n(ex)+' BTC',ex?(ex/sum<.01?'Under 1':Math.round(ex/sum*100))+'% of the total':'None spotted')+t('Biggest',n(b.btc)+' BTC',day(b.t,{year:undefined}))+t('Longest asleep',y(o.yrs)+' years',n(o.btc)+' BTC on '+day(o.t,{year:undefined})):''}
 const all=()=>{list();chart()};
 const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$$(id+' button').forEach(q=>q.setAttribute('aria-pressed',q===b));fn(b.dataset.v);show=15;all()});
 seg('#fk',v=>kind=v);seg('#fa',v=>age=+v);$('#so').onchange=e=>{sort=e.target.value;list()};$('#more').onclick=()=>{show+=20;list()};
